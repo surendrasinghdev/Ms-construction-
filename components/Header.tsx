@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/lib/site";
+import { nav, services, site } from "@/lib/site";
 import { Logo } from "./Logo";
-import { Phone, Pin } from "./Icon";
+import { Arrow, Icon, Phone, Pin, WhatsApp } from "./Icon";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -128,54 +128,88 @@ export function Header() {
             <a href={`tel:+91${site.contacts[0].phone}`} className="btn btn-primary hidden !min-h-11 sm:inline-flex">
               <Phone /> Call Now
             </a>
-            <a href={`tel:+91${site.contacts[0].phone}`} aria-label="Call now" className="grid h-11 w-11 place-items-center rounded-md bg-accent text-white sm:hidden"><Phone className="h-5 w-5" /></a>
+            <a href={`tel:+91${site.contacts[0].phone}`} aria-label="Call now" className="grid h-11 w-11 place-items-center rounded-full bg-accent text-white sm:hidden"><Phone className="h-5 w-5" /></a>
             <button
               type="button"
               onClick={() => setMenu((m) => !m)}
               aria-label={menu ? "Close menu" : "Open menu"}
               aria-expanded={menu}
-              className="grid h-11 w-11 place-items-center rounded-md border border-line text-navy-900 lg:hidden"
+              className={`group relative grid h-11 w-11 place-items-center rounded-full transition-colors duration-300 lg:hidden ${menu ? "bg-accent" : "bg-navy-900 active:bg-navy-800"}`}
             >
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                {menu ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
-              </svg>
+              <span className="relative block h-3.5 w-5" aria-hidden="true">
+                <span className={`absolute right-0 top-0 h-[2px] rounded-full bg-white transition-all duration-300 ease-out ${menu ? "top-1/2 w-5 -translate-y-1/2 rotate-45" : "w-5"}`} />
+                <span className={`absolute right-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-white transition-all duration-300 ease-out ${menu ? "w-0 opacity-0" : "w-3"}`} />
+                <span className={`absolute bottom-0 right-0 h-[2px] rounded-full bg-white transition-all duration-300 ease-out ${menu ? "bottom-1/2 w-5 translate-y-1/2 -rotate-45" : "w-4"}`} />
+              </span>
             </button>
           </div>
         </div>
 
         {/* Mobile / tablet menu */}
-        <div style={{ top: menuTop }} className={`fixed inset-x-0 bottom-0 z-50 overflow-y-auto overscroll-contain pb-24 bg-white transition-all lg:hidden ${menu ? "visible opacity-100" : "invisible opacity-0"}`}>
-          <nav aria-label="Mobile" className="container-x py-4" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) { document.documentElement.style.overflow = ""; fromMenu.current = true; } }}>
-            <ul className="divide-y divide-line">
-              {nav.map((item) =>
-                item.children ? (
-                  <li key={item.label}>
-                    <button type="button" onClick={() => setMobileServices((s) => !s)} aria-expanded={mobileServices} className="flex w-full items-center justify-between py-4 text-lg font-semibold text-navy-900">
-                      {item.label} <Chevron open={mobileServices} />
+        <div
+          style={{ top: menuTop }}
+          className={`fixed inset-x-0 bottom-0 z-50 overflow-y-auto overscroll-contain bg-navy-950 text-white transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(.7,0,.2,1)] lg:hidden ${menu ? "visible [clip-path:inset(0_0_0_0)]" : "invisible [clip-path:inset(0_0_100%_0)]"}`}
+        >
+          <div className="grid-lines pointer-events-none absolute inset-0" />
+          <nav aria-label="Mobile" className="container-x relative pb-32 pt-6" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) { document.documentElement.style.overflow = ""; fromMenu.current = true; } }}>
+            <p className={`text-xs font-bold uppercase tracking-[0.2em] text-white/40 transition-all duration-500 ${menu ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>Menu</p>
+            <ul className="mt-3">
+              {nav.map((item, i) => {
+                const anim = `transition-all duration-500 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`;
+                const delay = { transitionDelay: menu ? `${120 + i * 55}ms` : "0ms" };
+                const num = <span className="w-7 font-display text-xs font-bold text-accent">0{i + 1}</span>;
+                return item.children ? (
+                  <li key={item.label} className={`border-b border-white/10 ${anim}`} style={delay}>
+                    <button type="button" onClick={() => setMobileServices((s) => !s)} aria-expanded={mobileServices}
+                      className={`flex w-full items-center py-4 text-left font-display text-[1.7rem] font-bold tracking-tight ${isActive(item.href) || mobileServices ? "text-accent" : "text-white"}`}>
+                      {num}<span className="flex-1">{item.label}</span>
+                      <span className={`grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white transition-transform duration-300 ${mobileServices ? "rotate-45 border-accent bg-accent" : ""}`}>
+                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                      </span>
                     </button>
-                    <div className={`grid transition-all ${mobileServices ? "grid-rows-[1fr] pb-3" : "grid-rows-[0fr]"}`}>
-                      <ul className="overflow-hidden">
-                        <li><Link href="/services/" className="block py-2.5 pl-4 font-medium text-accent-dark">All services</Link></li>
-                        {item.children.map((c) => (
-                          <li key={c.href}><Link href={c.href} className="block border-l-2 border-line py-2.5 pl-4 text-muted hover:border-accent hover:text-ink">{c.label}</Link></li>
-                        ))}
-                      </ul>
+                    <div className={`grid transition-all duration-500 ease-out ${mobileServices ? "grid-rows-[1fr] pb-5 opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                      <div className="overflow-hidden">
+                        <div className="grid grid-cols-2 gap-2 pl-7">
+                          {services.map((sv) => (
+                            <Link key={sv.slug} href={`/services/${sv.slug}/`} className="flex flex-col gap-2 rounded-lg bg-white/5 p-3 ring-1 ring-white/10 transition-colors active:bg-white/10">
+                              <Icon name={sv.icon} className="h-5 w-5 text-accent" />
+                              <span className="text-sm font-medium leading-snug text-white/90">{sv.title}</span>
+                            </Link>
+                          ))}
+                        </div>
+                        <Link href="/services/" className="ml-7 mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent">View all services <Arrow /></Link>
+                      </div>
                     </div>
                   </li>
                 ) : (
-                  <li key={item.label}>
-                    <Link href={item.href} className={`block py-4 text-lg font-semibold ${isActive(item.href) ? "text-accent-dark" : "text-navy-900"}`}>{item.label}</Link>
+                  <li key={item.label} className={`border-b border-white/10 ${anim}`} style={delay}>
+                    <Link href={item.href} className={`group flex items-center py-4 font-display text-[1.7rem] font-bold tracking-tight ${isActive(item.href) ? "text-accent" : "text-white"}`}>
+                      {num}<span className="flex-1">{item.label}</span>
+                      <Arrow className="h-5 w-5 -translate-x-2 text-white/30 transition-all group-active:translate-x-0 group-active:text-accent" />
+                    </Link>
                   </li>
-                )
-              )}
+                );
+              })}
             </ul>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {site.contacts.map((c) => (
-                <a key={c.phone} href={`tel:+91${c.phone}`} className="flex items-center gap-3 rounded-lg border border-line p-4">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-soft text-accent-dark"><Phone /></span>
-                  <span><span className="block text-sm text-muted">{c.name}</span><span className="font-semibold text-navy-900">+91 {c.phone}</span></span>
-                </a>
-              ))}
+
+            <div className={`mt-8 transition-all duration-500 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`} style={{ transitionDelay: menu ? "480ms" : "0ms" }}>
+              <Link href="/contact/" className="btn btn-primary w-full !min-h-14 text-base">Get a free site visit <Arrow /></Link>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {site.contacts.map((c) => (
+                  <a key={c.phone} href={`tel:+91${c.phone}`} className="rounded-lg bg-white/5 p-4 ring-1 ring-white/10 active:bg-white/10">
+                    <Phone className="h-5 w-5 text-accent" />
+                    <span className="mt-2 block text-xs text-white/50">{c.name}</span>
+                    <span className="block font-semibold">{c.phone}</span>
+                  </a>
+                ))}
+              </div>
+              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#25D366] p-3.5 font-semibold text-white">
+                <WhatsApp className="h-5 w-5" /> Chat on WhatsApp
+              </a>
+              <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-6 text-sm text-white/55">
+                <Pin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>{site.address.line1}, {site.address.line2}, {site.address.line3}<br />{site.hours}</span>
+              </div>
             </div>
           </nav>
         </div>
