@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64">
+  <rect x="0" y="4" width="56" height="56" rx="7" fill="#0F2A44"/>
+  <path d="M14 43.7V20.9L28 32.6L42 20.9V43.7" fill="none" stroke="#fff" stroke-width="4.9" stroke-linecap="square"/>
+  <rect x="10.5" y="47.2" width="35" height="4" fill="#E8591A"/>
+  <rect x="25.7" y="37.8" width="4.6" height="9.4" fill="#E8591A"/>
+  <text x="72" y="34" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="26" fill="#0F2A44" letter-spacing="-0.5">M S <tspan fill="#E8591A">Construction</tspan></text>
+  <text x="73" y="52" font-family="Archivo, Arial, sans-serif" font-weight="600" font-size="10" fill="#5B6470" letter-spacing="2.6">CIVIL · MANPOWER · PLUMBING</text>
+</svg>
