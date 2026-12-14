@@ -32,11 +32,11 @@ export function HeroSlider() {
 
       <div className="container-x relative grid items-center gap-10 pb-24 pt-8 sm:pb-28 sm:pt-16 md:min-h-[680px] lg:min-h-[720px] lg:grid-cols-[1.2fr_1fr] lg:pb-32 lg:pt-14">
         <div key={i} className="animate-pop [text-shadow:0_2px_18px_rgba(8,26,44,.55)]">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] sm:px-3.5 sm:py-1.5 sm:text-xs sm:tracking-[0.14em] text-white ring-1 ring-white/20 backdrop-blur-md">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] sm:px-3.5 sm:py-1.5 sm:text-xs sm:tracking-[0.14em] text-white ring-1 ring-white/20 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />{s.kicker}
           </span>
           <h1 className="mt-4 font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl lg:text-[4rem]">
-            {s.title[0]}<br /><span className="text-accent">{s.title[1]}</span>
+            {s.title[0]}<br /><span className="text-accent-light">{s.title[1]}</span>
           </h1>
           <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-white/90 sm:mt-6 sm:text-lg">{s.text}</p>
           <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3 [text-shadow:none]">
@@ -45,7 +45,7 @@ export function HeroSlider() {
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-white sm:mt-8 sm:gap-x-6 sm:gap-y-2 sm:text-[0.95rem]">
             {["GST-registered firm", "Stage-wise payments", "Weekly photo updates"].map((t) => (
-              <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 text-accent" />{t}</li>
+              <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 text-accent-light" />{t}</li>
             ))}
           </ul>
           {/* desktop: slide photo thumbnails */}
@@ -55,7 +55,7 @@ export function HeroSlider() {
                 className={`group relative h-16 w-28 overflow-hidden rounded-lg text-left ring-2 transition-all ${k === i ? "ring-accent" : "ring-white/20 opacity-75 hover:opacity-100"}`}>
                 <Img src={sl.image.map((u) => u.replace(/w=\d+/, "w=300"))} alt="" className="h-full w-full" />
                 <span className="absolute inset-0 bg-gradient-to-t from-navy-950/90 to-transparent" />
-                <span className="absolute bottom-1.5 left-2 text-[0.7rem] font-bold">{sl.label}</span>
+                <span className="absolute bottom-1.5 left-2 text-xs font-bold">{sl.label}</span>
                 {k === i && !paused && <span className="absolute bottom-0 left-0 h-0.5 bg-accent" style={{ animation: `grow ${SLIDE_MS}ms linear forwards` }} />}
               </button>
             ))}
@@ -63,7 +63,7 @@ export function HeroSlider() {
           {/* mobile slide dots */}
           <div className="mt-6 flex items-center gap-3 sm:mt-8 lg:hidden">
             {heroSlides.map((_, k) => (
-              <button key={k} type="button" aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-1.5 rounded-full transition-all ${k === i ? "w-10 bg-accent" : "w-5 bg-white/50"}`} />
+              <button key={k} type="button" aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} aria-current={k === i} className="grid h-11 place-items-center px-1"><span className={`block h-1.5 rounded-full transition-all ${k === i ? "w-10 bg-accent" : "w-5 bg-white/50"}`} /></button>
             ))}
           </div>
         </div>

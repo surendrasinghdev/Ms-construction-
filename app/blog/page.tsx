@@ -33,7 +33,7 @@ export default function Blog() {
               <Link key={p.slug} href={`/blog/${p.slug}/`} className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white">
                 <div className="aspect-[4/3] overflow-hidden"><Img src={p.image} alt="" className="h-full w-full transition-transform duration-500 group-hover:scale-105" /></div>
                 <div className="flex flex-1 flex-col p-3 md:p-5">
-                  <p className="text-[0.65rem] font-semibold uppercase tracking-wider text-accent-dark md:text-xs">{p.category}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-dark md:text-xs">{p.category}</p>
                   <h3 className="mt-1 flex-1 font-display text-sm md:mt-2 md:text-lg font-bold leading-snug text-navy-900 group-hover:text-accent-dark">{p.title}</h3>
                   <p className="mt-2 flex items-center justify-between text-xs text-muted md:mt-4 md:text-sm">{formatDate(p.date)} <Arrow className="h-4 w-4 text-accent" /></p>
                 </div>

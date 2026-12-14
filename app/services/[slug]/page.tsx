@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               {[["14+", "Years experience"], ["180+", "Projects done"], ["120+", "Skilled workers"]].map(([a, b]) => (
                 <div key={b} className="rounded-lg border-l-4 border-accent bg-white p-3 md:p-5">
                   <p className="font-display text-xl md:text-3xl font-extrabold text-navy-900">{a}</p>
-                  <p className="text-[0.7rem] leading-tight text-muted md:text-sm">{b}</p>
+                  <p className="text-xs leading-tight text-muted md:text-sm">{b}</p>
                 </div>
               ))}
             </div>
@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <div className="mt-3 divide-y md:mt-6 divide-line border-y border-line">
               {s.faqs.map((f) => (
                 <details key={f.q} className="group py-3.5 md:py-5" open>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm md:text-lg font-semibold text-navy-900">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm md:text-lg font-semibold text-navy-900">
                     {f.q}
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-accent transition-transform group-open:rotate-45">+</span>
                   </summary>
@@ -93,7 +93,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <Phone className="h-5 w-5 text-accent" /><span><span className="block text-xs text-white/60">{c.name}</span>+91 {c.phone}</span>
                   </a>
                 ))}
-                <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I need help with ${s.title}.`)}`} target="_blank" rel="noopener noreferrer" className="btn w-full bg-[#25D366] text-white hover:bg-[#1ebe5a]"><WhatsApp /> WhatsApp us</a>
+                <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I need help with ${s.title}.`)}`} target="_blank" rel="noopener noreferrer" className="btn w-full bg-[#128043] text-white hover:bg-[#0d6b37]"><WhatsApp /> WhatsApp us</a>
               </div>
             </div>
             <div className="rounded-lg border border-line bg-white p-4 md:p-6">
@@ -101,7 +101,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <ul className="mt-2 grid grid-cols-2 gap-1 md:mt-4 md:block md:space-y-1">
                 {services.filter((x) => x.slug !== s.slug).map((x) => (
                   <li key={x.slug}>
-                    <Link href={`/services/${x.slug}/`} className="flex items-center gap-2 rounded-md px-1.5 py-2 text-xs text-ink md:gap-3 md:px-2 md:py-2.5 md:text-base hover:bg-paper hover:text-accent-dark">
+                    <Link href={`/services/${x.slug}/`} className="flex items-center gap-2 rounded-md px-1.5 py-3 text-xs text-ink md:gap-3 md:px-2 md:py-2.5 md:text-base hover:bg-paper hover:text-accent-dark">
                       <Icon name={x.icon} className="h-4 w-4 shrink-0 text-accent md:h-5 md:w-5" /> {x.title}
                     </Link>
                   </li>

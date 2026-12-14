@@ -33,7 +33,7 @@ export default function Services() {
                 <ul className="mt-5 hidden md:grid gap-x-6 gap-y-2 text-[0.95rem] sm:grid-cols-2">
                   {s.includes.slice(0, 4).map((x) => <li key={x} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" />{x}</li>)}
                 </ul>
-                <Link href={`/services/${s.slug}/`} className="mt-2 inline-flex items-center gap-1 self-start text-xs font-bold text-accent-dark md:hidden">Details <Arrow className="h-3.5 w-3.5" /></Link>
+                <Link href={`/services/${s.slug}/`} className="mt-1 inline-flex items-center gap-1 self-start py-2 text-xs font-bold text-accent-dark md:hidden">Details <Arrow className="h-3.5 w-3.5" /></Link>
                 <Link href={`/services/${s.slug}/`} className="btn btn-dark mt-7 hidden self-start md:inline-flex">View details <Arrow /></Link>
               </div>
             </article>

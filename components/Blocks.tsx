@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, text, image, crumbs }: { eyebrow: str
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">
           {crumbs.map((c, i) => (
             <span key={c.label}>
-              {c.href ? <Link href={c.href} className="hover:text-white">{c.label}</Link> : <span className="text-white">{c.label}</span>}
+              {c.href ? <Link href={c.href} className="-my-2 inline-block py-2 hover:text-white">{c.label}</Link> : <span className="text-white">{c.label}</span>}
               {i < crumbs.length - 1 && <span className="mx-2">/</span>}
             </span>
           ))}

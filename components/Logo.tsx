@@ -15,7 +15,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       <LogoMark className="h-10 w-10 sm:h-11 sm:w-11" />
       <span className="whitespace-nowrap leading-none">
         <span className={`block font-display text-[1.15rem] font-extrabold sm:text-[1.35rem] tracking-tight ${light ? "text-white" : "text-navy-900"}`}>
-          M S <span className="text-accent">Construction</span>
+          M S <span className={light ? "text-accent-light" : "text-accent"}>Construction</span>
         </span>
         <span className={`mt-1 block text-[0.55rem] font-semibold uppercase tracking-[0.16em] sm:text-[0.62rem] sm:tracking-[0.2em] ${light ? "text-white/60" : "text-muted"}`}>
           Civil · Manpower · Plumbing

@@ -65,17 +65,17 @@ export function Header() {
         <div className="container-x py-2">
           <span className="font-bold uppercase tracking-wide">Free site visit & estimate</span>
           <span className="hidden sm:inline"> - book this month and get a free waterproofing inspection.</span>{" "}
-          <a href={`tel:+91${site.contacts[0].phone}`} className="font-bold underline underline-offset-2">Call {site.contacts[0].phone}</a>
+          <a href={`tel:+91${site.contacts[0].phone}`} className="-my-2.5 inline-block py-2.5 font-bold underline underline-offset-2">Call {site.contacts[0].phone}</a>
         </div>
       </div>
       <div className="hidden bg-navy-950 text-[0.8rem] text-white/75 lg:block">
         <div className="container-x flex h-10 items-center justify-between">
-          <span className="flex items-center gap-2"><Pin className="h-4 w-4 text-accent" />{site.address.line1}, Noida, UP {site.address.line3.slice(-6)}</span>
+          <span className="flex items-center gap-2"><Pin className="h-4 w-4 text-accent-light" />{site.address.line1}, Noida, UP {site.address.line3.slice(-6)}</span>
           <span className="flex items-center gap-6">
             <span>GSTIN: <span className="font-medium text-white">{site.gstin}</span></span>
             {site.contacts.map((c) => (
               <a key={c.phone} href={`tel:+91${c.phone}`} className="flex items-center gap-1.5 hover:text-white">
-                <Phone className="h-3.5 w-3.5 text-accent" /> {c.name}: {c.phone.replace(/(\d{5})(\d{5})/, "$1 $2")}
+                <Phone className="h-3.5 w-3.5 text-accent-light" /> {c.name}: {c.phone.replace(/(\d{5})(\d{5})/, "$1 $2")}
               </a>
             ))}
           </span>
@@ -157,11 +157,11 @@ export function Header() {
               {nav.map((item, i) => {
                 const anim = `transition-all duration-500 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`;
                 const delay = { transitionDelay: menu ? `${120 + i * 55}ms` : "0ms" };
-                const num = <span className="w-7 font-display text-xs font-bold text-accent">0{i + 1}</span>;
+                const num = <span className="w-7 font-display text-xs font-bold text-accent-light">0{i + 1}</span>;
                 return item.children ? (
                   <li key={item.label} className={`border-b border-white/10 ${anim}`} style={delay}>
                     <button type="button" onClick={() => setMobileServices((s) => !s)} aria-expanded={mobileServices}
-                      className={`flex w-full items-center py-4 text-left font-display text-[1.7rem] font-bold tracking-tight ${isActive(item.href) || mobileServices ? "text-accent" : "text-white"}`}>
+                      className={`flex w-full items-center py-4 text-left font-display text-[1.7rem] font-bold tracking-tight ${isActive(item.href) || mobileServices ? "text-accent-light" : "text-white"}`}>
                       {num}<span className="flex-1">{item.label}</span>
                       <span className={`grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white transition-transform duration-300 ${mobileServices ? "rotate-45 border-accent bg-accent" : ""}`}>
                         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
@@ -172,20 +172,20 @@ export function Header() {
                         <div className="grid grid-cols-2 gap-2 pl-7">
                           {services.map((sv) => (
                             <Link key={sv.slug} href={`/services/${sv.slug}/`} className="flex flex-col gap-2 rounded-lg bg-white/5 p-3 ring-1 ring-white/10 transition-colors active:bg-white/10">
-                              <Icon name={sv.icon} className="h-5 w-5 text-accent" />
+                              <Icon name={sv.icon} className="h-5 w-5 text-accent-light" />
                               <span className="text-sm font-medium leading-snug text-white/90">{sv.title}</span>
                             </Link>
                           ))}
                         </div>
-                        <Link href="/services/" className="ml-7 mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent">View all services <Arrow /></Link>
+                        <Link href="/services/" className="ml-7 mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent-light">View all services <Arrow /></Link>
                       </div>
                     </div>
                   </li>
                 ) : (
                   <li key={item.label} className={`border-b border-white/10 ${anim}`} style={delay}>
-                    <Link href={item.href} className={`group flex items-center py-4 font-display text-[1.7rem] font-bold tracking-tight ${isActive(item.href) ? "text-accent" : "text-white"}`}>
+                    <Link href={item.href} className={`group flex items-center py-4 font-display text-[1.7rem] font-bold tracking-tight ${isActive(item.href) ? "text-accent-light" : "text-white"}`}>
                       {num}<span className="flex-1">{item.label}</span>
-                      <Arrow className="h-5 w-5 -translate-x-2 text-white/30 transition-all group-active:translate-x-0 group-active:text-accent" />
+                      <Arrow className="h-5 w-5 -translate-x-2 text-white/30 transition-all group-active:translate-x-0 group-active:text-accent-light" />
                     </Link>
                   </li>
                 );
@@ -197,17 +197,17 @@ export function Header() {
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {site.contacts.map((c) => (
                   <a key={c.phone} href={`tel:+91${c.phone}`} className="rounded-lg bg-white/5 p-4 ring-1 ring-white/10 active:bg-white/10">
-                    <Phone className="h-5 w-5 text-accent" />
+                    <Phone className="h-5 w-5 text-accent-light" />
                     <span className="mt-2 block text-xs text-white/50">{c.name}</span>
                     <span className="block font-semibold">{c.phone}</span>
                   </a>
                 ))}
               </div>
-              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#25D366] p-3.5 font-semibold text-white">
+              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#128043] p-3.5 font-semibold text-white">
                 <WhatsApp className="h-5 w-5" /> Chat on WhatsApp
               </a>
               <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-6 text-sm text-white/55">
-                <Pin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <Pin className="mt-0.5 h-4 w-4 shrink-0 text-accent-light" />
                 <span>{site.address.line1}, {site.address.line2}, {site.address.line3}<br />{site.hours}</span>
               </div>
             </div>

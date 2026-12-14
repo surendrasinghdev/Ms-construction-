@@ -56,7 +56,7 @@ export function CostCalculator() {
       </div>
       <div className="flex flex-col bg-navy-900 p-4 text-white md:p-10">
         <p className="text-sm font-semibold uppercase tracking-wider text-white/60">Estimated construction cost</p>
-        <p className="mt-2 font-display text-4xl font-extrabold text-accent md:text-6xl">{lakh(r.total)}</p>
+        <p className="mt-2 font-display text-4xl font-extrabold text-accent-light md:text-6xl">{lakh(r.total)}</p>
         <p className="mt-2 text-white/70">≈ {Math.round(r.area).toLocaleString("en-IN")} sq ft built-up @ {inr(r.rate)}/sq ft</p>
         <dl className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm md:mt-8 md:space-y-3 md:pt-6 md:text-[0.95rem]">
           {[["Structure (RCC, masonry, plaster)", r.structure], ["Finishing (tiles, paint, doors)", r.finishing], ["Plumbing & electrical", r.services]].map(([k, v]) => (

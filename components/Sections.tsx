@@ -18,7 +18,7 @@ export function Highlights() {
           {highlights.map((h) => (
             <div key={h.t} className="flex flex-col items-start gap-2 bg-white p-3.5 sm:flex-row sm:items-center sm:gap-4 sm:p-6">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-dark sm:h-14 sm:w-14"><Path d={h.icon} className="h-5 w-5 sm:h-7 sm:w-7" /></span>
-              <span><span className="block font-display text-[0.85rem] font-bold leading-tight text-navy-900 sm:text-base md:text-lg">{h.t}</span><span className="mt-0.5 block text-[0.7rem] leading-snug text-muted sm:text-sm">{h.d}</span></span>
+              <span><span className="block font-display text-[0.85rem] font-bold leading-tight text-navy-900 sm:text-base md:text-lg">{h.t}</span><span className="mt-0.5 block text-xs leading-snug text-muted sm:text-sm">{h.d}</span></span>
             </div>
           ))}
         </div>
@@ -78,11 +78,11 @@ export function WhyUs() {
           {whyUs.map((w, i) => (
             <div key={w.t} className="bg-navy-950 p-3.5 transition-colors hover:bg-navy-900 sm:p-6">
               <div className="flex items-center justify-between">
-                <span className="grid h-9 w-9 place-items-center rounded-md bg-white/5 text-accent sm:h-12 sm:w-12"><Path d={w.icon} className="h-5 w-5 sm:h-6 sm:w-6" /></span>
-                <span className="font-display text-xs font-bold text-white/25 sm:text-sm">0{i + 1}</span>
+                <span className="grid h-9 w-9 place-items-center rounded-md bg-white/5 text-accent-light sm:h-12 sm:w-12"><Path d={w.icon} className="h-5 w-5 sm:h-6 sm:w-6" /></span>
+                <span aria-hidden="true" className="font-display text-xs font-bold text-white/40 sm:text-sm">0{i + 1}</span>
               </div>
               <h3 className="mt-2.5 font-display text-[0.85rem] font-bold leading-snug sm:mt-4 sm:text-base md:text-lg">{w.t}</h3>
-              <p className="mt-1 text-[0.72rem] leading-relaxed text-white/60 sm:mt-2 sm:text-[0.95rem]">{w.d}</p>
+              <p className="mt-1 text-xs leading-relaxed text-white/60 sm:mt-2 sm:text-[0.95rem]">{w.d}</p>
             </div>
           ))}
         </div>
@@ -103,7 +103,7 @@ export function Packages() {
               <h3 className={`font-display text-xl font-extrabold md:text-2xl ${p.popular ? "" : "text-navy-900"}`}>{p.name}</h3>
               <p className={`mt-1 text-sm ${p.popular ? "text-white/65" : "text-muted"}`}>{p.note}</p>
               <p className="mt-2 flex items-baseline gap-1 md:mt-6">
-                <span className={`font-display text-3xl md:text-5xl font-extrabold ${p.popular ? "text-accent" : "text-navy-900"}`}>₹{p.rate.toLocaleString("en-IN")}</span>
+                <span className={`font-display text-3xl md:text-5xl font-extrabold ${p.popular ? "text-accent-light" : "text-navy-900"}`}>₹{p.rate.toLocaleString("en-IN")}</span>
                 <span className={p.popular ? "text-white/65" : "text-muted"}>/ sq ft</span>
               </p>
               <ul className={`mt-3 flex-1 space-y-1.5 border-t pt-3 md:mt-7 md:space-y-3 md:pt-7 ${p.popular ? "border-white/10" : "border-line"}`}>
@@ -135,7 +135,7 @@ export function CalculatorSection() {
 
 export function ManpowerBlock() {
   return (
-    <section className="relative overflow-hidden bg-accent py-12 text-white md:py-24">
+    <section className="relative overflow-hidden bg-accent-dark py-12 text-white md:py-24">
       <div className="grid-lines absolute inset-0 opacity-60" />
       <div className="container-x relative grid items-center gap-8 lg:gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
@@ -151,7 +151,7 @@ export function ManpowerBlock() {
           {manpower.map((m) => (
             <div key={m.role} className="rounded-lg bg-white/10 p-2.5 ring-1 ring-white/20 backdrop-blur-sm md:p-5">
               <p className="font-display text-lg font-extrabold md:text-3xl">{m.count}</p>
-              <p className="mt-0.5 text-[0.62rem] leading-tight text-white/90 md:mt-1 md:text-sm md:leading-snug">{m.role}</p>
+              <p className="mt-0.5 text-xs leading-tight text-white/90 md:mt-1 md:text-sm md:leading-snug">{m.role}</p>
             </div>
           ))}
         </div>
@@ -167,7 +167,7 @@ export function Brands() {
         <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-muted md:text-sm">Trusted brands we build with</p>
         <div className="mt-5 grid grid-cols-4 gap-2 md:mt-8 md:gap-3 lg:grid-cols-8">
           {brands.map((b) => (
-            <div key={b} className="grid h-11 place-items-center rounded-md border border-line bg-paper px-1 text-center font-display text-[0.62rem] font-bold leading-tight md:h-16 md:px-2 md:text-[0.95rem] text-navy-900/60 transition-colors hover:text-navy-900">{b}</div>
+            <div key={b} className="grid h-12 place-items-center rounded-md border border-line bg-paper px-1 text-center font-display text-xs font-bold leading-tight md:h-16 md:px-2 md:text-[0.95rem] text-navy-900/60 transition-colors hover:text-navy-900">{b}</div>
           ))}
         </div>
       </div>

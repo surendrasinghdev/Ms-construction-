@@ -51,7 +51,7 @@ export default function About() {
                   <div className="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-base md:h-14 md:w-14 md:text-xl font-bold text-white">{c.name.split(" ").map((n) => n[0]).join("")}</div>
                   <p className="mt-4 font-display text-base md:text-lg font-bold text-navy-900">{c.name}</p>
                   <p className="text-sm text-muted">{c.role}</p>
-                  <a href={`tel:+91${c.phone}`} className="mt-3 inline-block font-semibold text-accent-dark">+91 {c.phone}</a>
+                  <a href={`tel:+91${c.phone}`} className="mt-1.5 inline-block py-2 font-semibold text-accent-dark">+91 {c.phone}</a>
                 </div>
               ))}
             </div>
@@ -62,13 +62,14 @@ export default function About() {
       <StatsBand />
 
       <section className="py-12 md:py-28">
-        <div className="container-x m-carousel grid gap-6 md:grid-cols-3">
+        <div className="container-x">
+        <div className="m-carousel grid gap-6 md:grid-cols-3">
           {[
             { t: "Our Mission", d: "To build safe, strong and honest structures for every family and business we work with - on time and on budget.", icon: "M12 2v4M12 18v4M2 12h4M18 12h4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" },
             { t: "Our Vision", d: "To be the most trusted name in civil construction and manpower supply across Noida and Delhi NCR.", icon: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" },
             { t: "Our Promise", d: "Transparent billing, branded material, skilled workers and a supervisor who picks up your call - every single day.", icon: "M20 6 9 17l-5-5" },
           ].map((m, i) => (
-            <div key={m.t} className={`rounded-lg p-5 md:p-8 ${i === 1 ? "bg-accent text-white" : "border border-line bg-white"}`}>
+            <div key={m.t} className={`rounded-lg p-5 md:p-8 ${i === 1 ? "bg-accent-dark text-white" : "border border-line bg-white"}`}>
               <span className={`grid h-11 w-11 place-items-center rounded-full md:h-14 md:w-14 ${i === 1 ? "bg-white/15" : "bg-accent-soft text-accent-dark"}`}>
                 <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={m.icon} /></svg>
               </span>
@@ -76,6 +77,7 @@ export default function About() {
               <p className={`mt-2 text-sm leading-relaxed md:mt-3 md:text-base ${i === 1 ? "text-white/90" : "text-muted"}`}>{m.d}</p>
             </div>
           ))}
+        </div>
         </div>
       </section>
 

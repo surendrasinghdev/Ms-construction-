@@ -22,12 +22,12 @@ export default function Contact() {
             {site.contacts.map((c) => (
               <a key={c.phone} href={`tel:+91${c.phone}`} className="flex items-center gap-2 rounded-lg border border-line bg-white p-2.5 transition-colors md:gap-4 md:p-5 hover:border-accent">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-white md:h-12 md:w-12"><Phone className="h-4 w-4 md:h-5 md:w-5" /></span>
-                <span className="min-w-0"><span className="block truncate text-[0.65rem] text-muted md:text-sm">{c.name}<span className="hidden md:inline"> · {c.role}</span></span><span className="block whitespace-nowrap font-display text-[0.8rem] md:text-lg font-bold text-navy-900"><span className="hidden md:inline">+91 </span>{c.phone}</span></span>
+                <span className="min-w-0"><span className="block truncate text-xs text-muted md:text-sm">{c.name}<span className="hidden md:inline"> · {c.role}</span></span><span className="block whitespace-nowrap font-display text-[0.8rem] md:text-lg font-bold text-navy-900"><span className="hidden md:inline">+91 </span>{c.phone}</span></span>
               </a>
             ))}
             <div className="col-span-2 space-y-3 rounded-lg bg-navy-900 p-4 text-sm text-white/80 md:space-y-5 md:p-6 md:text-base">
               <p className="flex gap-3"><Pin className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><span><span className="block font-semibold text-white">Office</span>{site.address.line1}, {site.address.line2}, {site.address.line3}</span></p>
-              <p className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><span><span className="block font-semibold text-white">Email</span><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></span></p>
+              <p className="flex gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><span><span className="block font-semibold text-white">Email</span><a href={`mailto:${site.email}`} className="-my-2 inline-block py-2 hover:text-white">{site.email}</a></span></p>
               <p className="flex gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><span><span className="block font-semibold text-white">Working hours</span>{site.hours}</span></p>
               <p className="border-t border-white/10 pt-4 text-sm">GSTIN: <span className="text-white">{site.gstin}</span></p>
             </div>

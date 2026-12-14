@@ -40,8 +40,8 @@ export default function Home() {
           <div className="relative aspect-[16/9] overflow-hidden rounded-lg sm:hidden">
             <Img src={IMG.workers} alt="Site supervisor checking work" className="h-full w-full" />
             <div className="absolute bottom-3 left-3 rounded-md bg-navy-900/90 px-3 py-2 text-white">
-              <p className="font-display text-xl font-extrabold leading-none text-accent">{new Date().getFullYear() - site.established}+ yrs</p>
-              <p className="text-[0.65rem] text-white/75">in Noida & NCR</p>
+              <p className="font-display text-xl font-extrabold leading-none text-accent-light">{new Date().getFullYear() - site.established}+ yrs</p>
+              <p className="text-xs text-white/75">in Noida & NCR</p>
             </div>
           </div>
           <div className="relative hidden grid-cols-5 gap-4 sm:grid">
@@ -51,7 +51,7 @@ export default function Home() {
             <div className="col-span-2 flex flex-col gap-4 pt-12">
               <div className="aspect-square overflow-hidden rounded-lg"><Img src={IMG.blueprint} alt="Construction drawings on site" className="h-full w-full" /></div>
               <div className="rounded-lg bg-navy-900 p-5 text-white">
-                <p className="font-display text-3xl md:text-4xl font-extrabold text-accent">{new Date().getFullYear() - site.established}+</p>
+                <p className="font-display text-3xl md:text-4xl font-extrabold text-accent-light">{new Date().getFullYear() - site.established}+</p>
                 <p className="mt-1 text-sm text-white/70">years of work in Noida & NCR</p>
               </div>
             </div>
@@ -100,7 +100,7 @@ export default function Home() {
               <Link key={s.slug} href={`/services/${s.slug}/`} className="group overflow-hidden rounded-lg border border-line bg-white transition-shadow hover:shadow-xl">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Img src={s.image} alt={s.title} className="h-full w-full transition-transform duration-700 group-hover:scale-110" />
-                  <span className="absolute right-2 top-1 font-display text-xl font-extrabold text-white/80 drop-shadow sm:right-4 sm:top-4 md:text-4xl">0{i + 1}</span>
+                  <span aria-hidden="true" className="absolute right-2 top-1 font-display text-xl font-extrabold text-white/80 drop-shadow sm:right-4 sm:top-4 md:text-4xl">0{i + 1}</span>
                 </div>
                 <div className="relative p-3 pt-7 sm:p-5 sm:pt-10 md:p-7 md:pt-10">
                   <span className="absolute -top-5 left-3 grid h-10 w-10 place-items-center rounded-md bg-accent text-white shadow-lg transition-colors group-hover:bg-navy-900 sm:-top-8 sm:left-7 sm:h-16 sm:w-16">
@@ -131,11 +131,11 @@ export default function Home() {
           <ol className="mt-6 grid grid-cols-2 gap-3 md:mt-14 md:gap-6 lg:grid-cols-3">
             {process.map((p, i) => (
               <li key={p.t} className="group relative overflow-hidden rounded-lg border border-line bg-white p-3.5 transition-colors hover:border-accent md:p-7">
-                <span className="absolute -right-1 -top-2 font-display text-5xl font-extrabold md:-right-2 md:-top-4 md:text-8xl text-sand transition-colors group-hover:text-accent-soft">0{i + 1}</span>
+                <span aria-hidden="true" className="absolute -right-1 -top-2 font-display text-5xl font-extrabold md:-right-2 md:-top-4 md:text-8xl text-sand transition-colors group-hover:text-accent-soft">0{i + 1}</span>
                 <span className="relative grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-white md:h-14 md:w-14">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-6 md:w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={p.icon} /></svg>
                 </span>
-                <h3 className="relative mt-3 font-display text-sm font-bold leading-snug text-navy-900 md:mt-5 md:text-xl"><span className="block text-[0.65rem] font-bold uppercase tracking-wider text-accent-dark md:inline md:text-xl md:normal-case md:tracking-normal md:text-navy-900">Step {i + 1}<span className="hidden md:inline">: </span></span>{p.t}</h3>
+                <h3 className="relative mt-3 font-display text-sm font-bold leading-snug text-navy-900 md:mt-5 md:text-xl"><span className="block text-xs font-bold uppercase tracking-wider text-accent-dark md:inline md:text-xl md:normal-case md:tracking-normal md:text-navy-900">Step {i + 1}<span className="hidden md:inline">: </span></span>{p.t}</h3>
                 <p className="relative mt-1.5 text-[0.78rem] leading-relaxed text-muted md:mt-3 md:text-base">{p.d}</p>
               </li>
             ))}
@@ -201,7 +201,7 @@ export default function Home() {
             <div className="mt-8 divide-y divide-line border-y border-line">
               {faqs.map((f, i) => (
                 <details key={f.q} className="group py-5" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy-900">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy-900">
                     {f.q}
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-accent transition-transform group-open:rotate-45">+</span>
                   </summary>

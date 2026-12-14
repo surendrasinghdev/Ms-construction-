@@ -30,8 +30,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <article>
         <header className="bg-navy-900 text-white">
           <div className="container-x max-w-4xl py-10 md:py-20">
-            <nav className="text-sm text-white/60"><Link href="/" className="hover:text-white">Home</Link> / <Link href="/blog/" className="hover:text-white">Blog</Link></nav>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-accent">{p.category}</p>
+            <nav aria-label="Breadcrumb" className="text-sm text-white/60"><Link href="/" className="-my-2 inline-block py-2 hover:text-white">Home</Link> / <Link href="/blog/" className="-my-2 inline-block py-2 hover:text-white">Blog</Link></nav>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-accent-light">{p.category}</p>
             <h1 className="mt-3 font-display text-2xl font-extrabold leading-tight md:text-5xl">{p.title}</h1>
             <p className="mt-5 text-white/65">By {p.author} · {formatDate(p.date)} · {p.readTime}</p>
           </div>

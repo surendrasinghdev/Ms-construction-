@@ -15,7 +15,7 @@ export function Footer() {
           ].map(({ k, v, href, I }) => (
             <a key={k} href={href} className={`flex items-center gap-2.5 rounded-lg bg-white/5 p-3 ring-1 ring-white/10 transition-colors hover:bg-white/10 md:gap-4 md:p-5 ${I === Mail ? "col-span-2 md:col-span-1" : ""}`}>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-white md:h-12 md:w-12"><I className="h-4 w-4 md:h-5 md:w-5" /></span>
-              <span className="min-w-0"><span className="block truncate text-[0.65rem] text-white/55 md:text-sm">{k}</span><span className="block truncate font-display text-[0.8rem] font-bold text-white md:text-lg"><span className={I === Mail ? "" : "hidden md:inline"}>{v.startsWith("+91") ? "+91 " : ""}</span>{v.replace("+91 ", "")}</span></span>
+              <span className="min-w-0"><span className="block truncate text-xs text-white/55 md:text-sm">{k}</span><span className="block truncate font-display text-[0.8rem] font-bold text-white md:text-lg"><span className={I === Mail ? "" : "hidden md:inline"}>{v.startsWith("+91") ? "+91 " : ""}</span>{v.replace("+91 ", "")}</span></span>
             </a>
           ))}
         </div>
@@ -30,30 +30,30 @@ export function Footer() {
         </div>
         <div>
           <h3 className="font-display text-base font-bold text-white">Services</h3>
-          <ul className="mt-3 space-y-2 text-sm md:mt-5 md:space-y-3 md:text-[0.95rem]">
-            {services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}/`} className="hover:text-accent">{s.title}</Link></li>)}
+          <ul className="mt-2 space-y-0.5 text-sm md:mt-5 md:space-y-3 md:text-[0.95rem]">
+            {services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}/`} className="inline-block py-1.5 hover:text-accent-light md:py-0">{s.title}</Link></li>)}
           </ul>
         </div>
         <div>
           <h3 className="font-display text-base font-bold text-white">Company</h3>
-          <ul className="mt-3 space-y-2 text-sm md:mt-5 md:space-y-3 md:text-[0.95rem]">
-            <li><Link href="/about/" className="hover:text-accent">About Us</Link></li>
-            <li><Link href="/services/" className="hover:text-accent">All Services</Link></li>
-            <li><Link href="/projects/" className="hover:text-accent">Projects</Link></li>
-            <li><Link href="/blog/" className="hover:text-accent">Blog</Link></li>
-            <li><Link href="/#calculator" className="hover:text-accent">Cost Calculator</Link></li>
-            <li><Link href="/contact/" className="hover:text-accent">Contact</Link></li>
+          <ul className="mt-2 space-y-0.5 text-sm md:mt-5 md:space-y-3 md:text-[0.95rem]">
+            <li><Link href="/about/" className="inline-block py-1.5 hover:text-accent-light md:py-0">About Us</Link></li>
+            <li><Link href="/services/" className="inline-block py-1.5 hover:text-accent-light md:py-0">All Services</Link></li>
+            <li><Link href="/projects/" className="inline-block py-1.5 hover:text-accent-light md:py-0">Projects</Link></li>
+            <li><Link href="/blog/" className="inline-block py-1.5 hover:text-accent-light md:py-0">Blog</Link></li>
+            <li><Link href="/#calculator" className="inline-block py-1.5 hover:text-accent-light md:py-0">Cost Calculator</Link></li>
+            <li><Link href="/contact/" className="inline-block py-1.5 hover:text-accent-light md:py-0">Contact</Link></li>
           </ul>
         </div>
         <div className="col-span-2 lg:col-span-1">
           <h3 className="font-display text-base font-bold text-white">Get in touch</h3>
           <ul className="mt-3 space-y-2.5 text-sm md:mt-5 md:space-y-4 md:text-[0.95rem]">
-            <li className="flex gap-3"><Pin className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><span>{site.address.line1},<br />{site.address.line2},<br />{site.address.line3}</span></li>
+            <li className="flex gap-3"><Pin className="mt-0.5 h-5 w-5 shrink-0 text-accent-light" /><span>{site.address.line1},<br />{site.address.line2},<br />{site.address.line3}</span></li>
             {site.contacts.map((c) => (
-              <li key={c.phone} className="hidden gap-3 md:flex"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><a href={`tel:+91${c.phone}`} className="hover:text-white">{c.name}: +91 {c.phone}</a></li>
+              <li key={c.phone} className="hidden gap-3 md:flex"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent-light" /><a href={`tel:+91${c.phone}`} className="hover:text-white">{c.name}: +91 {c.phone}</a></li>
             ))}
-            <li className="hidden gap-3 md:flex"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" /><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
-            <li className="flex gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent" />{site.hours}</li>
+            <li className="hidden gap-3 md:flex"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent-light" /><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
+            <li className="flex gap-3"><Clock className="mt-0.5 h-5 w-5 shrink-0 text-accent-light" />{site.hours}</li>
           </ul>
         </div>
       </div>

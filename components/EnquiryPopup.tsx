@@ -125,7 +125,7 @@ export function EnquiryPopup() {
               <div className="grid h-11 w-11 shrink-0 rotate-[-10deg] place-items-center rounded-full border-2 border-dashed border-accent bg-white text-center">
                 <p className="font-display text-[0.7rem] font-extrabold leading-none text-accent">FREE</p>
               </div>
-              <p className="pr-9 font-display text-[0.95rem] font-bold leading-snug">Site visit + written estimate, <span className="whitespace-nowrap text-accent">no charges.</span></p>
+              <p className="pr-9 font-display text-[0.95rem] font-bold leading-snug">Site visit + written estimate, <span className="whitespace-nowrap text-accent-light">no charges.</span></p>
             </div>
           </div>
 
@@ -141,18 +141,18 @@ export function EnquiryPopup() {
             </div>
           ) : (
             <form onSubmit={submit} className="p-4 sm:p-6 md:p-8">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-wider text-accent-dark md:gap-2 md:px-3 md:py-1.5 md:text-xs">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-dark md:gap-2 md:px-3 md:py-1.5 md:text-xs">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> Only 6 visit slots left this month
               </div>
               <h2 id="popup-title" className="mt-2.5 font-display text-[1.3rem] font-extrabold leading-tight text-navy-900 md:mt-4 md:text-[1.75rem]">Book your <span className="relative whitespace-nowrap text-accent">free site visit<svg viewBox="0 0 200 10" className="absolute -bottom-1.5 left-0 h-2.5 w-full text-accent/40" preserveAspectRatio="none"><path d="M2 7C50 2 150 2 198 6" stroke="currentColor" strokeWidth="4" fill="none" strokeLinecap="round" /></svg></span></h2>
 
               {/* countdown */}
               <div className="mt-3 flex items-center gap-2 md:mt-5 md:gap-3">
-                <span className="text-[0.62rem] font-semibold uppercase tracking-wider text-muted md:text-xs">Offer ends in</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted md:text-xs">Offer ends in</span>
                 <div className="flex gap-1 md:gap-1.5">
                   {[[cd.d, "d"], [cd.h, "h"], [cd.m, "m"], [cd.s, "s"]].map(([v, l]) => (
                     <span key={l as string} className="min-w-9 rounded-md bg-navy-900 px-1.5 py-1 text-center font-display text-xs font-bold md:min-w-11 md:rounded-lg md:px-2 md:py-1.5 md:text-sm tabular-nums text-white">
-                      {pad(v as number)}<span className="ml-0.5 text-[0.65rem] font-semibold text-white/50">{l}</span>
+                      {pad(v as number)}<span className="ml-0.5 text-xs font-semibold text-white/50">{l}</span>
                     </span>
                   ))}
                 </div>
@@ -182,7 +182,7 @@ export function EnquiryPopup() {
                 <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </button>
 
-              <ul className="mt-5 hidden grid-cols-3 gap-2 text-center sm:grid text-[0.72rem] font-semibold leading-tight text-muted">
+              <ul className="mt-5 hidden grid-cols-3 gap-2 text-center sm:grid text-xs font-semibold leading-tight text-muted">
                 {["No obligation", "Estimate in 3 days", "GST registered"].map((t) => (
                   <li key={t} className="flex flex-col items-center gap-1.5 rounded-lg bg-paper px-2 py-2.5"><Check className="h-4 w-4 text-green-600" />{t}</li>
                 ))}

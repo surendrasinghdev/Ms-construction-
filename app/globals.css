@@ -6,8 +6,9 @@
   --color-navy-800: #17385a;
   --color-navy-700: #234a73;
   --color-navy-100: #e4eaf1;
-  --color-accent: #e8591a;
-  --color-accent-dark: #c94a12;
+  --color-accent: #cc4a0e;
+  --color-accent-light: #f47b3f;
+  --color-accent-dark: #a93c0b;
   --color-accent-soft: #fdeee6;
   --color-paper: #f7f5f0;
   --color-sand: #ece8df;
@@ -83,7 +84,15 @@ details summary::-webkit-details-marker { display: none; }
 .kenburns { animation: kenburns 7s ease-out forwards; }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
 .animate-pop { animation: pop .35s ease-out; }
-@media (prefers-reduced-motion: reduce) { .animate-marquee, .kenburns { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .kenburns, .animate-pop { animation: none; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+input[type=range] { height: 28px; cursor: pointer; }
+a, button, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 input[type=range] { accent-color: var(--color-accent); }
 
 /* Scroll reveal (added by components/Reveal.tsx) */
