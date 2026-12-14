@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/Blocks";
-import { EnquiryPopup, MobileActionBar } from "@/components/Extras";
+import { BackToTop, EnquiryPopup, MobileActionBar } from "@/components/Extras";
 
 const display = Archivo({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display-face" });
 const body = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body" });
@@ -29,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <FloatingWhatsApp />
         <MobileActionBar />
+        <BackToTop />
         <EnquiryPopup />
       </body>
     </html>
