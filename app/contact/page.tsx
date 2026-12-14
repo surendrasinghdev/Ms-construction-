@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { IMG, site } from "@/lib/site";
 import { Clock, Mail, Phone, Pin } from "@/components/Icon";
-import { PageHero } from "@/components/Blocks";
+import { CTABand, PageHero } from "@/components/Blocks";
+import { Areas, Highlights, Marquee } from "@/components/Sections";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export default function Contact() {
   const mapQ = encodeURIComponent("Sector 72, Noida, Uttar Pradesh 201301");
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's talk about your site" text="Free site visit in Noida & Greater Noida. Call, WhatsApp or send the form — we reply the same day." image={IMG.tools} crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+      <PageHero eyebrow="Contact" title="Let's talk about your site" text="Free site visit in Noida & Greater Noida. Call, WhatsApp or send the form - we reply the same day." image={IMG.tools} crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+      <Highlights />
       <section className="py-16 md:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-[380px_1fr]">
           <div className="space-y-4">
@@ -42,6 +44,9 @@ export default function Contact() {
           </div>
         </div>
       </section>
+      <Marquee />
+      <Areas />
+      <CTABand />
     </>
   );
 }

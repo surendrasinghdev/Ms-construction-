@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { services, site } from "@/lib/site";
 import { Img } from "@/components/Img";
 import { Arrow, Check, Icon, Phone, WhatsApp } from "@/components/Icon";
-import { CTABand, PageHero } from "@/components/Blocks";
+import { CTABand, PageHero, SectionHead } from "@/components/Blocks";
+import { Brands, CalculatorSection, Marquee, StatsBand, WhyUs } from "@/components/Sections";
+import { TestimonialSlider } from "@/components/TestimonialSlider";
+import { Gallery } from "@/components/Gallery";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -42,6 +45,25 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </ul>
 
+            <h2 className="mt-14 font-display text-2xl font-extrabold text-navy-900 md:text-3xl">How we deliver</h2>
+            <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+              {["Free site visit & requirement discussion", "Written estimate with BOQ & timeline", "Work starts with a dedicated supervisor", "Weekly photo updates & quality checks", "Final inspection, snag closure & handover", "After-handover support"].map((x, i) => (
+                <li key={x} className="flex items-center gap-4 rounded-md bg-navy-900 p-4 text-white">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent font-display font-extrabold">{i + 1}</span>
+                  <span className="font-medium">{x}</span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-14 grid gap-4 sm:grid-cols-3">
+              {[["14+", "Years experience"], ["180+", "Projects done"], ["120+", "Skilled workers"]].map(([a, b]) => (
+                <div key={b} className="rounded-lg border-l-4 border-accent bg-white p-5">
+                  <p className="font-display text-3xl font-extrabold text-navy-900">{a}</p>
+                  <p className="text-sm text-muted">{b}</p>
+                </div>
+              ))}
+            </div>
+
             <h2 className="mt-14 font-display text-2xl font-extrabold text-navy-900 md:text-3xl">Who it's for</h2>
             <div className="mt-6 flex flex-wrap gap-3">
               {s.idealFor.map((x) => <span key={x} className="rounded-full bg-navy-100 px-4 py-2 text-sm font-medium text-navy-900">{x}</span>)}
@@ -64,7 +86,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-lg bg-navy-900 p-7 text-white">
               <h3 className="font-display text-xl font-bold">Discuss your project</h3>
-              <p className="mt-2 text-white/70">Call or WhatsApp — we usually reply within the hour during working hours.</p>
+              <p className="mt-2 text-white/70">Call or WhatsApp - we usually reply within the hour during working hours.</p>
               <div className="mt-5 space-y-3">
                 {site.contacts.map((c) => (
                   <a key={c.phone} href={`tel:+91${c.phone}`} className="flex items-center gap-3 rounded-md bg-white/10 p-3 hover:bg-white/15">
@@ -90,6 +112,23 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </aside>
         </div>
       </section>
+      <Marquee />
+      {(s.slug === "residential-construction" || s.slug === "civil-structural-works") && <CalculatorSection />}
+      <WhyUs />
+      <section className="py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead eyebrow="Work gallery" title={`${s.title} - from our sites`} center />
+          <div className="mt-12"><Gallery count={8} /></div>
+        </div>
+      </section>
+      <StatsBand />
+      <section className="bg-sand/60 py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead eyebrow="Client feedback" title="Clients who trusted us" center />
+          <div className="mt-12"><TestimonialSlider /></div>
+        </div>
+      </section>
+      <Brands />
       <CTABand />
     </>
   );

@@ -3,7 +3,7 @@ import { useState } from "react";
 
 type Props = { src: string[]; alt: string; className?: string; priority?: boolean };
 
-/** Plain <img> with fallback chain — works on any static host. */
+/** Plain <img> with fallback chain - works on any static host. */
 export function Img({ src, alt, className = "", priority = false }: Props) {
   const [i, setI] = useState(0);
   if (i >= src.length) {

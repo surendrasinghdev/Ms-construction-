@@ -1,7 +1,7 @@
-# M S Construction — Website
+# M S Construction - Website
 
 Next.js 16 + Tailwind CSS v4 website for M S Construction, Sector 72, Noida.
-Exported as a **fully static site** (plain HTML/CSS/JS) — runs on any normal server / shared hosting.
+Exported as a **fully static site** (plain HTML/CSS/JS) - runs on any normal server / shared hosting.
 
 ## Pages
 - Home, About Us, Services (+ 6 service detail pages), Blog (+ 5 posts), Contact

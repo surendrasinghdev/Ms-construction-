@@ -5,17 +5,18 @@ import { formatDate, posts } from "@/lib/posts";
 import { Img } from "@/components/Img";
 import { Arrow } from "@/components/Icon";
 import { CTABand, PageHero } from "@/components/Blocks";
+import { CalculatorSection, Marquee } from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Practical construction guides for Noida home owners — costs, curing, plumbing, manpower and waterproofing.",
+  description: "Practical construction guides for Noida home owners - costs, curing, plumbing, manpower and waterproofing.",
 };
 
 export default function Blog() {
   const [lead, ...rest] = posts;
   return (
     <>
-      <PageHero eyebrow="Blog" title="Site notes for home owners & builders" text="Practical guides from our sites — written for people building, not for engineers." image={IMG.blueprint} crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
+      <PageHero eyebrow="Blog" title="Site notes for home owners & builders" text="Practical guides from our sites - written for people building, not for engineers." image={IMG.blueprint} crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
       <section className="py-16 md:py-24">
         <div className="container-x">
           <Link href={`/blog/${lead.slug}/`} className="group grid overflow-hidden rounded-lg border border-line bg-white lg:grid-cols-2">
@@ -41,6 +42,8 @@ export default function Blog() {
           </div>
         </div>
       </section>
+      <Marquee dark />
+      <CalculatorSection />
       <CTABand />
     </>
   );

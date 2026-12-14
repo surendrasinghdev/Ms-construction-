@@ -24,27 +24,27 @@ export const posts: Post[] = [
     image: IMG.house4,
     author: "Madhav Singh",
     html: `
-<p>"Bhaiya, per square foot kitna lagega?" — it's the first question on almost every site visit. The honest answer is: it depends on what you're building and what you're putting inside it. Here's how we break it down for clients in Noida and Greater Noida.</p>
+<p>"Bhaiya, per square foot kitna lagega?" - it's the first question on almost every site visit. The honest answer is: it depends on what you're building and what you're putting inside it. Here's how we break it down for clients in Noida and Greater Noida.</p>
 <h2>Grey structure vs turnkey</h2>
-<p><strong>Grey structure</strong> means foundation, RCC frame, slabs, brickwork, plaster, and the concealed electrical and plumbing lines. <strong>Turnkey</strong> adds flooring, bathrooms, kitchen, doors and windows, paint and fittings — everything until you can move in.</p>
+<p><strong>Grey structure</strong> means foundation, RCC frame, slabs, brickwork, plaster, and the concealed electrical and plumbing lines. <strong>Turnkey</strong> adds flooring, bathrooms, kitchen, doors and windows, paint and fittings - everything until you can move in.</p>
 <table>
 <tr><th>Scope</th><th>Indicative rate (2026)</th></tr>
-<tr><td>Labour only (owner buys material)</td><td>₹320 – ₹450 / sq ft</td></tr>
-<tr><td>Grey structure (material + labour)</td><td>₹1,450 – ₹1,750 / sq ft</td></tr>
-<tr><td>Turnkey – standard finish</td><td>₹2,300 – ₹2,700 / sq ft</td></tr>
-<tr><td>Turnkey – premium finish</td><td>₹2,800 – ₹3,200+ / sq ft</td></tr>
+<tr><td>Labour only (owner buys material)</td><td>₹320 - ₹450 / sq ft</td></tr>
+<tr><td>Grey structure (material + labour)</td><td>₹1,450 - ₹1,750 / sq ft</td></tr>
+<tr><td>Turnkey - standard finish</td><td>₹2,300 - ₹2,700 / sq ft</td></tr>
+<tr><td>Turnkey - premium finish</td><td>₹2,800 - ₹3,200+ / sq ft</td></tr>
 </table>
-<p>These are indicative numbers for a typical stilt + 3/4 floor house on a 100–250 sq yd plot. Your actual quote depends on drawings and specifications.</p>
+<p>These are indicative numbers for a typical stilt + 3/4 floor house on a 100-250 sq yd plot. Your actual quote depends on drawings and specifications.</p>
 <h2>What really moves the rate</h2>
 <ul>
-<li><strong>Steel and cement prices</strong> — together they're 30–35% of the grey structure cost, and both move month to month.</li>
-<li><strong>Basement</strong> — adds excavation, retaining walls and waterproofing. Budget an extra 20–30% for that floor.</li>
-<li><strong>Floor heights and cantilevers</strong> — more concrete and more shuttering time.</li>
-<li><strong>Finishing choices</strong> — the same house can vary by ₹15–20 lakh just on tiles, fittings and woodwork.</li>
+<li><strong>Steel and cement prices</strong> - together they're 30-35% of the grey structure cost, and both move month to month.</li>
+<li><strong>Basement</strong> - adds excavation, retaining walls and waterproofing. Budget an extra 20-30% for that floor.</li>
+<li><strong>Floor heights and cantilevers</strong> - more concrete and more shuttering time.</li>
+<li><strong>Finishing choices</strong> - the same house can vary by ₹15-20 lakh just on tiles, fittings and woodwork.</li>
 </ul>
 <h2>Plan payments by stage</h2>
 <p>Link payments to work that you can see: foundation complete, each slab cast, brickwork complete, plaster complete, and so on. It protects you, and it keeps the contractor focused on finishing each stage.</p>
-<p>Keep at least 10% of the total budget as a buffer. The most common problem we see isn't a bad structure — it's a family that ran out of money when the finishing started.</p>
+<p>Keep at least 10% of the total budget as a buffer. The most common problem we see isn't a bad structure - it's a family that ran out of money when the finishing started.</p>
 <h2>Get a proper BOQ</h2>
 <p>A one-line per-sq-ft quote is a starting point, not a contract. Ask for a Bill of Quantities with brands and specifications written down. If you'd like us to prepare one for your plot, <a href="/contact/" style="color:#c94a12;font-weight:600">send us your drawings</a>.</p>`,
   },
@@ -59,15 +59,15 @@ export const posts: Post[] = [
     image: IMG.site,
     author: "Madhav Singh",
     html: `
-<p>Concrete gains strength through a chemical reaction with water called hydration. If the slab loses water too early — in Noida's May heat it can happen within hours — the surface cracks and the concrete never reaches its design strength.</p>
+<p>Concrete gains strength through a chemical reaction with water called hydration. If the slab loses water too early - in Noida's May heat it can happen within hours - the surface cracks and the concrete never reaches its design strength.</p>
 <h2>How we cure a slab</h2>
 <ul>
 <li>Light water spray the same evening once the surface has set.</li>
-<li>Ponding: small bunds of cement mortar on the slab, filled with 2–3 inches of water, for at least 7 days (14 in summer).</li>
+<li>Ponding: small bunds of cement mortar on the slab, filled with 2-3 inches of water, for at least 7 days (14 in summer).</li>
 <li>Columns and beams are wrapped in wet hessian (gunny) cloth and kept wet.</li>
 </ul>
 <h2>When can the shuttering come out?</h2>
-<p>As a general guide for ordinary Portland cement: column and beam sides after 24–48 hours, slab props after 14 days and beam props after 21 days. Your structural engineer has the final word — never let anyone rush de-shuttering to save on shuttering rent.</p>
+<p>As a general guide for ordinary Portland cement: column and beam sides after 24-48 hours, slab props after 14 days and beam props after 21 days. Your structural engineer has the final word - never let anyone rush de-shuttering to save on shuttering rent.</p>
 <h2>What owners can check</h2>
 <ul>
 <li>Is there water on the slab every morning?</li>
@@ -90,10 +90,10 @@ export const posts: Post[] = [
 <p>On every new site the owner asks: why not just hire labour from the chowk at daily rates? It can work for very small jobs. For anything longer than a few weeks, here's what we've seen.</p>
 <h2>The hidden costs of direct hiring</h2>
 <ul>
-<li><strong>Attendance</strong> — you pay for 10 people, 7 turn up.</li>
-<li><strong>Skill mismatch</strong> — a helper calling himself a mistri is a common story.</li>
-<li><strong>Supervision</strong> — someone has to plan their day; usually that's you.</li>
-<li><strong>Compliance</strong> — larger sites need ID records, safety gear and proper wage registers.</li>
+<li><strong>Attendance</strong> - you pay for 10 people, 7 turn up.</li>
+<li><strong>Skill mismatch</strong> - a helper calling himself a mistri is a common story.</li>
+<li><strong>Supervision</strong> - someone has to plan their day; usually that's you.</li>
+<li><strong>Compliance</strong> - larger sites need ID records, safety gear and proper wage registers.</li>
 </ul>
 <h2>What a manpower contractor adds</h2>
 <p>A team leader (mukadam) who knows each worker, replacement when someone is absent, one weekly bill, and the responsibility for wages and stay. You talk to one person, not thirty.</p>
@@ -104,14 +104,14 @@ export const posts: Post[] = [
     slug: "cpvc-upvc-ppr-pipes",
     title: "CPVC, UPVC or PPR: choosing the right pipes for your home",
     excerpt:
-      "Which pipe for hot water, which for the terrace, and which for drainage — explained without the jargon.",
+      "Which pipe for hot water, which for the terrace, and which for drainage - explained without the jargon.",
     category: "Plumbing",
     date: "2026-07-21",
     readTime: "5 min read",
     image: IMG.pipes,
     author: "Dinesh",
     html: `
-<p>Pipes are hidden inside walls for 20–30 years. Choosing the right one costs a few thousand rupees more; choosing the wrong one means breaking tiles later.</p>
+<p>Pipes are hidden inside walls for 20-30 years. Choosing the right one costs a few thousand rupees more; choosing the wrong one means breaking tiles later.</p>
 <h2>Quick guide</h2>
 <table>
 <tr><th>Pipe</th><th>Best for</th><th>Avoid for</th></tr>
@@ -142,7 +142,7 @@ export const posts: Post[] = [
 <li>Cracks in the roof screed or old waterproofing layer</li>
 <li>Blocked rainwater outlets and khurras</li>
 <li>Gaps around pipes, tank stands and dish-antenna bolts</li>
-<li>Parapet top — water often enters through hairline cracks here</li>
+<li>Parapet top - water often enters through hairline cracks here</li>
 </ul>
 <h2>Bathrooms</h2>
 <ul>
@@ -156,7 +156,7 @@ export const posts: Post[] = [
 <li>Peeling exterior paint, especially on the west wall</li>
 <li>Gaps where AC pipes enter the wall</li>
 </ul>
-<p>Most of these are small fixes if done in time. Need an inspection? <a href="/contact/" style="color:#c94a12;font-weight:600">Book a site visit</a> — we check and give a written report.</p>`,
+<p>Most of these are small fixes if done in time. Need an inspection? <a href="/contact/" style="color:#c94a12;font-weight:600">Book a site visit</a> - we check and give a written report.</p>`,
   },
 ];
 

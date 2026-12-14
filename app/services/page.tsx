@@ -4,6 +4,7 @@ import { IMG, services } from "@/lib/site";
 import { Img } from "@/components/Img";
 import { Arrow, Icon } from "@/components/Icon";
 import { CTABand, PageHero } from "@/components/Blocks";
+import { Brands, CalculatorSection, Highlights, ManpowerBlock, Marquee, Packages, WhyUs } from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <>
-      <PageHero eyebrow="Our services" title="Everything a site needs, under one contract" text="Civil work, skilled labour and plumbing — handled by one accountable team instead of five separate vendors." image={IMG.building} crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+      <PageHero eyebrow="Our services" title="Everything a site needs, under one contract" text="Civil work, skilled labour and plumbing - handled by one accountable team instead of five separate vendors." image={IMG.building} crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+      <Highlights />
       <section className="py-20 md:py-28">
         <div className="container-x space-y-8">
           {services.map((s, i) => (
@@ -37,6 +39,12 @@ export default function Services() {
           ))}
         </div>
       </section>
+      <Marquee />
+      <WhyUs />
+      <Packages />
+      <CalculatorSection />
+      <ManpowerBlock />
+      <Brands />
       <CTABand />
     </>
   );

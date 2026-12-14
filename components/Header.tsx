@@ -44,6 +44,13 @@ export function Header() {
 
   return (
     <>
+      <div className="bg-accent text-center text-[0.8rem] font-medium text-white">
+        <div className="container-x py-2">
+          <span className="font-bold uppercase tracking-wide">Free site visit & estimate</span>
+          <span className="hidden sm:inline"> - book this month and get a free waterproofing inspection.</span>{" "}
+          <a href={`tel:+91${site.contacts[0].phone}`} className="font-bold underline underline-offset-2">Call {site.contacts[0].phone}</a>
+        </div>
+      </div>
       <div className="hidden bg-navy-950 text-[0.8rem] text-white/75 lg:block">
         <div className="container-x flex h-10 items-center justify-between">
           <span className="flex items-center gap-2"><Pin className="h-4 w-4 text-accent" />{site.address.line1}, Noida, UP {site.address.line3.slice(-6)}</span>
@@ -60,7 +67,7 @@ export function Header() {
 
       <header className={`sticky top-0 z-50 border-b bg-white transition-shadow ${scrolled ? "border-line shadow-[0_6px_24px_-12px_rgba(15,42,68,.25)]" : "border-transparent"}`}>
         <div className="container-x flex h-[72px] items-center justify-between lg:h-20">
-          <Link href="/" aria-label="M S Construction – home"><Logo /></Link>
+          <Link href="/" aria-label="M S Construction - home"><Logo /></Link>
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -120,7 +127,7 @@ export function Header() {
         </div>
 
         {/* Mobile / tablet menu */}
-        <div className={`fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-white transition-all lg:hidden ${menu ? "visible opacity-100" : "invisible opacity-0"}`}>
+        <div className={`absolute inset-x-0 top-full z-50 h-[calc(100dvh-72px)] overflow-y-auto pb-24 bg-white transition-all lg:hidden ${menu ? "visible opacity-100" : "invisible opacity-0"}`}>
           <nav aria-label="Mobile" className="container-x py-4">
             <ul className="divide-y divide-line">
               {nav.map((item) =>

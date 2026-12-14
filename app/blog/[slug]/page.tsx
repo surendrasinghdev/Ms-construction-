@@ -44,7 +44,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <div className="mt-12 rounded-lg border border-line bg-white p-6 md:flex md:items-center md:justify-between md:gap-6">
               <div>
                 <p className="font-display text-lg font-bold text-navy-900">Have a question about your site?</p>
-                <p className="mt-1 text-muted">Ask us directly — no obligation.</p>
+                <p className="mt-1 text-muted">Ask us directly - no obligation.</p>
               </div>
               <Link href="/contact/" className="btn btn-primary mt-4 md:mt-0">Contact us <Arrow /></Link>
             </div>

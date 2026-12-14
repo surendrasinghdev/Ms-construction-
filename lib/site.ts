@@ -9,15 +9,15 @@ export const site = {
   address: {
     line1: "A/54A, Sector-72",
     line2: "Noida, Gautam Buddha Nagar",
-    line3: "Uttar Pradesh – 201301",
+    line3: "Uttar Pradesh - 201301",
   },
   contacts: [
     { name: "Madhav Singh", role: "Proprietor", phone: "9810276881" },
     { name: "Dinesh", role: "Site & Manpower", phone: "8882097369" },
   ],
-  email: "info@msconstruction.in", // placeholder – replace with real email
+  email: "info@msconstruction.in", // placeholder - replace with real email
   whatsapp: "919810276881",
-  hours: "Mon – Sat, 8:30 AM – 7:30 PM",
+  hours: "Mon - Sat, 8:30 AM - 7:30 PM",
   established: 2012, // placeholder
 };
 
@@ -73,11 +73,11 @@ export const services: Service[] = [
   {
     slug: "civil-structural-works",
     title: "Civil & Structural Works",
-    short: "Excavation, footings, RCC frame, slabs, brickwork and plaster — done to drawing, checked at every pour.",
+    short: "Excavation, footings, RCC frame, slabs, brickwork and plaster - done to drawing, checked at every pour.",
     icon: "civil",
     image: IMG.site,
     intro:
-      "The structure is the part of a building you can't redo. We handle the full civil scope — from marking and excavation to the last coat of plaster — with our own mistris, shuttering team and site supervisor.",
+      "The structure is the part of a building you can't redo. We handle the full civil scope - from marking and excavation to the last coat of plaster - with our own mistris, shuttering team and site supervisor.",
     body:
       "Every pour is checked before the concrete truck is called: reinforcement spacing, cover blocks, shuttering levels and props. We keep a simple daily site register so the owner and the structural engineer can see what was done, how many bags went in and what's planned for tomorrow.",
     includes: [
@@ -94,17 +94,17 @@ export const services: Service[] = [
     faqs: [
       { q: "Do you work on material + labour or labour-only?", a: "Both. Most clients in Noida prefer a labour contract with material bought by the owner, but we also quote turnkey (material + labour) per sq ft." },
       { q: "Who checks the structural work?", a: "We work strictly to the structural engineer's drawings and invite the engineer for a check before every slab pour." },
-      { q: "How long does a G+3 structure take?", a: "Typically 5–7 months for the structure on a 100–200 sq yd plot, depending on approvals, weather and material supply." },
+      { q: "How long does a G+3 structure take?", a: "Typically 5-7 months for the structure on a 100-200 sq yd plot, depending on approvals, weather and material supply." },
     ],
   },
   {
     slug: "residential-construction",
     title: "Residential Construction",
-    short: "Independent houses and builder floors in Noida & NCR — from foundation to handover keys.",
+    short: "Independent houses and builder floors in Noida & NCR - from foundation to handover keys.",
     icon: "house",
     image: IMG.house1,
     intro:
-      "Building your own house is a once-in-a-lifetime project. We take it from an empty plot to a finished, livable home — one contractor, one point of contact, one schedule.",
+      "Building your own house is a once-in-a-lifetime project. We take it from an empty plot to a finished, livable home - one contractor, one point of contact, one schedule.",
     body:
       "We usually start with a site visit and a rough per-sq-ft estimate, then a detailed BOQ once your architect's drawings are ready. Payments are linked to stages (foundation, each slab, brickwork, finishing) so you only pay for work that is actually done.",
     includes: [
@@ -117,7 +117,7 @@ export const services: Service[] = [
     ],
     idealFor: ["Families building on their own plot", "Builder-floor investors", "NRIs who need regular remote updates"],
     faqs: [
-      { q: "What is the construction cost per sq ft in Noida?", a: "It depends on specification. As a rough guide in 2026, grey structure runs around ₹1,450–1,750 per sq ft and full turnkey around ₹2,300–3,200 per sq ft. We give an exact BOQ after seeing drawings." },
+      { q: "What is the construction cost per sq ft in Noida?", a: "It depends on specification. As a rough guide in 2026, grey structure runs around ₹1,450-1,750 per sq ft and full turnkey around ₹2,300-3,200 per sq ft. We give an exact BOQ after seeing drawings." },
       { q: "Can I supply my own material?", a: "Yes. Many owners buy cement, steel and tiles themselves; we then work on a labour-rate contract." },
     ],
   },
@@ -128,7 +128,7 @@ export const services: Service[] = [
     icon: "commercial",
     image: IMG.commercial,
     intro:
-      "Commercial work runs on deadlines — every week of delay is rent lost. We plan the job backwards from your opening date and staff the site accordingly.",
+      "Commercial work runs on deadlines - every week of delay is rent lost. We plan the job backwards from your opening date and staff the site accordingly.",
     body:
       "From shop fronts in market complexes to PEB-ready foundations for factory sheds in Sector 63, Phase-2 and Greater Noida, we handle civil, flooring and drainage work and coordinate with your fabrication and MEP vendors.",
     includes: [
@@ -147,7 +147,7 @@ export const services: Service[] = [
   {
     slug: "manpower-supply",
     title: "Manpower Supply",
-    short: "Skilled and unskilled construction labour — masons, carpenters, bar benders, helpers — on short notice.",
+    short: "Skilled and unskilled construction labour - masons, carpenters, bar benders, helpers - on short notice.",
     icon: "manpower",
     image: IMG.workers,
     intro:
@@ -164,7 +164,7 @@ export const services: Service[] = [
     ],
     idealFor: ["Builders and developers", "Civil contractors with peak load", "Factories needing maintenance labour"],
     faqs: [
-      { q: "How quickly can you send workers?", a: "For small teams (5–10 people) usually within 24–48 hours. Larger teams need 4–7 days' notice." },
+      { q: "How quickly can you send workers?", a: "For small teams (5-10 people) usually within 24-48 hours. Larger teams need 4-7 days' notice." },
       { q: "Are workers' IDs verified?", a: "Yes, we keep Aadhaar copies for every worker and can share the list with your security team." },
       { q: "How is billing done?", a: "Per man-day or per job, billed weekly or monthly with an attendance sheet." },
     ],
@@ -172,13 +172,13 @@ export const services: Service[] = [
   {
     slug: "plumbing-sanitation",
     title: "Plumbing & Sanitation",
-    short: "Concealed CPVC/UPVC lines, bathrooms, tanks, pumps and drainage — pressure-tested before tiling.",
+    short: "Concealed CPVC/UPVC lines, bathrooms, tanks, pumps and drainage - pressure-tested before tiling.",
     icon: "plumbing",
     image: IMG.plumbing,
     intro:
       "Most leakage problems come from plumbing that was rushed before tiling. We lay, test and document every line so nothing has to be broken later.",
     body:
-      "Every concealed line is pressure-tested and photographed before the wall is closed. You get the photos — so years later you still know where the pipes run. We also handle repair work: leakages, choke-ups, low pressure and fitting replacement.",
+      "Every concealed line is pressure-tested and photographed before the wall is closed. You get the photos - so years later you still know where the pipes run. We also handle repair work: leakages, choke-ups, low pressure and fitting replacement.",
     includes: [
       "Concealed CPVC / UPVC / PPR water lines",
       "SWR drainage, floor traps and manholes",
@@ -189,7 +189,7 @@ export const services: Service[] = [
     ],
     idealFor: ["New houses and builder floors", "Bathroom renovations", "Societies and commercial buildings"],
     faqs: [
-      { q: "Do you do small repair jobs?", a: "Yes. Call Dinesh for a plumber visit within Noida — usually the same or next day." },
+      { q: "Do you do small repair jobs?", a: "Yes. Call Dinesh for a plumber visit within Noida - usually the same or next day." },
       { q: "Which pipe should I use?", a: "For hot and cold water inside the house we usually recommend CPVC; UPVC for outdoor cold lines; SWR for drainage. See our blog post on pipes for details." },
     ],
   },
@@ -200,7 +200,7 @@ export const services: Service[] = [
     icon: "renovation",
     image: IMG.interior,
     intro:
-      "Renovating a lived-in home needs a careful team — dust control, a clean site every evening and a schedule that lets your family keep living there.",
+      "Renovating a lived-in home needs a careful team - dust control, a clean site every evening and a schedule that lets your family keep living there.",
     body:
       "From a single bathroom to a full flat makeover, we break the old, fix what's hidden (plumbing, waterproofing, electrical conduits) and then finish it neatly. Rooftop and bathroom waterproofing is done before the monsoon with a written warranty.",
     includes: [
@@ -226,11 +226,14 @@ export const projects = [
   { title: "Showroom Civil Fit-out", place: "Sector 18, Noida", type: "Commercial", year: "2024", image: IMG.commercial, status: "Completed" },
   { title: "Residential Society Plumbing", place: "Greater Noida West", type: "Plumbing", year: "2024", image: IMG.apartment, status: "Completed" },
   { title: "Duplex Renovation", place: "Indirapuram, Ghaziabad", type: "Renovation", year: "2024", image: IMG.kitchen, status: "Completed" },
+  { title: "Corner Plot Residence", place: "Sector 41, Noida", type: "Residential", year: "2024", image: IMG.house3, status: "Completed" },
+  { title: "Warehouse Extension", place: "Ecotech-3, Greater Noida", type: "Industrial", year: "2023", image: IMG.site, status: "Completed" },
+  { title: "Office Floor Renovation", place: "Sector 132, Noida", type: "Commercial", year: "2023", image: IMG.interior, status: "Completed" },
 ];
 
 export const testimonials = [
   {
-    quote: "Madhav ji's team built our builder floor in Sector 70. What I liked most was the weekly photo update on WhatsApp — I'm in Bangalore and never felt out of the loop.",
+    quote: "Madhav ji's team built our builder floor in Sector 70. What I liked most was the weekly photo update on WhatsApp - I'm in Bangalore and never felt out of the loop.",
     name: "Rajeev Malhotra",
     meta: "Plot owner, Noida",
   },
@@ -243,6 +246,21 @@ export const testimonials = [
     quote: "Our bathroom leakage was a problem for 3 years. They found the actual source, fixed the lines and re-tiled. Zero issues this monsoon.",
     name: "Sunita Verma",
     meta: "Home owner, Sector 62",
+  },
+  {
+    quote: "Factory shed foundation and trimix flooring done in 38 days. Team worked two shifts so our machines could come in on schedule.",
+    name: "Harpreet Singh",
+    meta: "Factory owner, Sector 63",
+  },
+  {
+    quote: "Honest estimate, no hidden extras. When steel prices went up they told us in advance and helped us plan the purchase.",
+    name: "Neha & Vikas Gupta",
+    meta: "Villa owners, Sector 50",
+  },
+  {
+    quote: "We've been taking manpower from M S Construction for three years on our society projects. Reliable people, no drama.",
+    name: "Pradeep Tyagi",
+    meta: "Project Manager, Ghaziabad",
   },
 ];
 
@@ -257,6 +275,81 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about/" },
   { label: "Services", href: "/services/", children: services.map((s) => ({ label: s.title, href: `/services/${s.slug}/` })) },
+  { label: "Projects", href: "/projects/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ];
+
+export const heroSlides = [
+  { image: IMG.hero, kicker: "Civil contractor · Sector 72, Noida", title: ["Strong structures.", "Straight answers."], text: "From the first excavation to the last tap fitting - homes, builder floors and commercial sites across Noida & NCR, built by our own skilled team." },
+  { image: IMG.house1, kicker: "Turnkey house construction", title: ["Your plot to your", "dream home."], text: "Foundation, structure, plumbing, flooring, paint - one contractor, one schedule, stage-wise payments and weekly photo updates on WhatsApp." },
+  { image: IMG.workers, kicker: "Manpower supply across NCR", title: ["120+ skilled workers.", "Ready in 48 hours."], text: "Masons, shuttering carpenters, bar benders, plumbers and helpers - verified, supervised and billed on one simple invoice." },
+];
+
+export const marquee = ["RCC Structure", "Builder Floors", "Independent Houses", "Manpower Supply", "Plumbing & Sanitation", "Waterproofing", "Renovation", "Factory Sheds", "Tiles & Flooring", "Boundary Walls", "Shuttering", "POP & Painting"];
+
+export const highlights = [
+  { t: "Free Site Visit", d: "Anywhere in Noida & Greater Noida", icon: "M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { t: "Stage-wise Payment", d: "Pay only for work completed", icon: "M3 7h18v12H3zM3 11h18M7 15h3" },
+  { t: "Own Skilled Team", d: "120+ masons, plumbers & helpers", icon: "M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16.5 11a3 3 0 1 0 0-6M18 14c2.3.6 4 2.8 4 5.5" },
+  { t: "On-time Handover", d: "Written timeline in every contract", icon: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" },
+];
+
+export const whyUs = [
+  { t: "14+ years in Noida", d: "We know local soil, bylaws, Authority approvals and material markets.", icon: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" },
+  { t: "Transparent BOQ", d: "Item-wise estimate with brands - no one-line quotes, no hidden extras.", icon: "M9 4h6l1 2h3v15H5V6h3zM9 11h6M9 15h4" },
+  { t: "Quality checks", d: "Steel, shuttering and levels checked before every pour.", icon: "M20 6 9 17l-5-5" },
+  { t: "Branded material", d: "UltraTech, Tata Tiscon, Astral, Kajaria - or the brands you choose.", icon: "M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z" },
+  { t: "Weekly WhatsApp updates", d: "Photos and progress every week - perfect for NRIs and busy owners.", icon: "M4 5h16v11H8l-4 4z" },
+  { t: "Site safety", d: "Helmets, harnesses, safe scaffolding and a clean site every evening.", icon: "M4 15a8 8 0 0 1 16 0v2H4zM12 7V4M2 19h20" },
+  { t: "GST invoices", d: "Registered firm (GSTIN 09NKPPK7181G1ZA) with proper billing.", icon: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" },
+  { t: "After-handover support", d: "Snag fixes and plumbing support even after the job is done.", icon: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" },
+];
+
+export const packages = [
+  {
+    name: "Basic",
+    rate: 1850,
+    note: "Budget-friendly, solid build",
+    popular: false,
+    items: ["RCC frame with ISI steel (Fe 500)", "OPC/PPC cement - ACC / JK", "Red brick / AAC block walls", "Vitrified tiles up to ₹45/sq ft", "CPVC plumbing - Ashirvad / Supreme", "Distemper paint inside", "Standard CP fittings"],
+  },
+  {
+    name: "Standard",
+    rate: 2350,
+    note: "Most chosen for builder floors",
+    popular: true,
+    items: ["Everything in Basic", "Tata Tiscon / Jindal steel", "UltraTech cement", "Vitrified tiles up to ₹70/sq ft", "Astral CPVC + Jaquar/Cera fittings", "Asian Paints Tractor Emulsion", "Roof waterproofing included", "Modular kitchen platform with granite"],
+  },
+  {
+    name: "Premium",
+    rate: 2950,
+    note: "For luxury homes & villas",
+    popular: false,
+    items: ["Everything in Standard", "Italian marble / large-format tiles", "Jaquar premium / Kohler fittings", "Royale emulsion + texture walls", "POP false ceiling with cove lights", "Teak wood main door", "UPVC windows", "Elevation cladding & lighting"],
+  },
+];
+
+export const brands = ["UltraTech", "ACC", "Ambuja", "Tata Tiscon", "Jindal Panther", "Astral Pipes", "Supreme", "Ashirvad", "Jaquar", "Cera", "Kajaria", "Somany", "Asian Paints", "Berger", "Finolex", "Dr. Fixit"];
+
+export const areas = ["Noida Sector 1-168", "Greater Noida", "Greater Noida West", "Noida Extension", "Ghaziabad", "Indirapuram", "Vaishali", "Crossings Republik", "Raj Nagar Extension", "East Delhi", "Mayur Vihar", "Yamuna Expressway", "Dadri", "Faridabad"];
+
+export const manpower = [
+  { role: "Masons (Mistri)", count: "30+" },
+  { role: "Helpers / Beldar", count: "45+" },
+  { role: "Shuttering Carpenters", count: "15+" },
+  { role: "Bar Benders", count: "10+" },
+  { role: "Plumbers", count: "12+" },
+  { role: "Tile & Marble Fixers", count: "8+" },
+  { role: "Painters", count: "10+" },
+  { role: "Site Supervisors", count: "6" },
+];
+
+export const team = [
+  { name: "Madhav Singh", role: "Proprietor & Project Head", exp: "20+ yrs experience" },
+  { name: "Dinesh", role: "Manpower & Site Coordination", exp: "12+ yrs experience" },
+  { name: "Ramesh Yadav", role: "Senior Site Supervisor", exp: "15+ yrs experience" },
+  { name: "Suresh Kumar", role: "Plumbing Head", exp: "10+ yrs experience" },
+];
+
+export const gallery = [IMG.site, IMG.house2, IMG.crane, IMG.interior, IMG.blueprint, IMG.apartment, IMG.helmet, IMG.kitchen, IMG.commercial, IMG.plumbing, IMG.house4, IMG.building];

@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IMG, site, stats } from "@/lib/site";
+import { IMG, site, team } from "@/lib/site";
+import { Brands, Marquee, StatsBand, WhyUs } from "@/components/Sections";
+import { Gallery } from "@/components/Gallery";
+import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { Img } from "@/components/Img";
 import { Arrow, Check } from "@/components/Icon";
 import { CTABand, PageHero, SectionHead } from "@/components/Blocks";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "M S Construction is a Noida-based civil contractor led by Madhav Singh — construction, manpower supply and plumbing across Delhi NCR.",
+  description: "M S Construction is a Noida-based civil contractor led by Madhav Singh - construction, manpower supply and plumbing across Delhi NCR.",
 };
 
 const values = [
   { t: "Do it once, do it right", d: "Concrete, waterproofing and concealed plumbing can't be redone cheaply. We check before we pour, test before we tile." },
   { t: "Say the real number", d: "Our estimates list quantities and brands. If something will cost more, you hear it from us before the bill does." },
-  { t: "Be reachable", d: "You get the phone numbers of the people actually running your site — not a call centre." },
+  { t: "Be reachable", d: "You get the phone numbers of the people actually running your site - not a call centre." },
   { t: "Look after the workers", d: "Paid on time, safety gear on site, decent stay. A team that's treated well does better work." },
 ];
 
 const milestones = [
   { y: "2012", t: "Started as a plumbing & civil repair team in Noida" },
-  { y: "2015", t: "First complete house — a 200 sq yd home in Sector 71" },
+  { y: "2015", t: "First complete house - a 200 sq yd home in Sector 71" },
   { y: "2018", t: "Manpower supply division for builders and contractors" },
   { y: "2021", t: "Registered under GST; first industrial projects in Sector 63" },
   { y: "2026", t: "180+ projects and a workforce of over 120 people" },
@@ -28,7 +31,7 @@ const milestones = [
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Built in Noida, on our own word" text="A family-run contracting firm that grew one site — and one referral — at a time." image={IMG.crane} crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+      <PageHero eyebrow="About us" title="Built in Noida, on our own word" text="A family-run contracting firm that grew one site - and one referral - at a time." image={IMG.crane} crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
 
       <section className="py-20 md:py-28">
         <div className="container-x grid items-start gap-14 lg:grid-cols-[1fr_1.1fr]">
@@ -38,9 +41,9 @@ export default function About() {
           <div>
             <SectionHead eyebrow="Our story" title="From repair jobs to complete buildings" />
             <div className="prose-ms mt-6 text-lg">
-              <p>M S Construction began in {site.established} with a handful of plumbers and masons taking repair and small civil jobs around Sector 72. Madhav Singh, who had spent years as a site supervisor for larger contractors, wanted to run sites the way he thought they should be run — properly supervised, honestly billed and finished on time.</p>
+              <p>M S Construction began in {site.established} with a handful of plumbers and masons taking repair and small civil jobs around Sector 72. Madhav Singh, who had spent years as a site supervisor for larger contractors, wanted to run sites the way he thought they should be run - properly supervised, honestly billed and finished on time.</p>
               <p>Word spread from one house to the next. Today we take up complete residential and commercial construction, supply skilled and unskilled manpower to builders across NCR, and still run a plumbing team that answers same-day repair calls.</p>
-              <p>Dinesh handles our manpower and site coordination — if you need 20 workers on Monday, he's the one making it happen.</p>
+              <p>Dinesh handles our manpower and site coordination - if you need 20 workers on Monday, he's the one making it happen.</p>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {site.contacts.map((c) => (
@@ -56,12 +59,21 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-navy-900 text-white">
-        <div className="container-x grid grid-cols-2 py-12 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="px-4 py-4 text-center">
-              <p className="font-display text-4xl font-extrabold md:text-5xl">{s.value}</p>
-              <p className="mt-2 text-sm text-white/65">{s.label}</p>
+      <StatsBand />
+
+      <section className="py-20 md:py-28">
+        <div className="container-x grid gap-6 md:grid-cols-3">
+          {[
+            { t: "Our Mission", d: "To build safe, strong and honest structures for every family and business we work with - on time and on budget.", icon: "M12 2v4M12 18v4M2 12h4M18 12h4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" },
+            { t: "Our Vision", d: "To be the most trusted name in civil construction and manpower supply across Noida and Delhi NCR.", icon: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" },
+            { t: "Our Promise", d: "Transparent billing, branded material, skilled workers and a supervisor who picks up your call - every single day.", icon: "M20 6 9 17l-5-5" },
+          ].map((m, i) => (
+            <div key={m.t} className={`rounded-lg p-8 ${i === 1 ? "bg-accent text-white" : "border border-line bg-white"}`}>
+              <span className={`grid h-14 w-14 place-items-center rounded-full ${i === 1 ? "bg-white/15" : "bg-accent-soft text-accent-dark"}`}>
+                <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={m.icon} /></svg>
+              </span>
+              <h3 className={`mt-5 font-display text-2xl font-extrabold ${i === 1 ? "" : "text-navy-900"}`}>{m.t}</h3>
+              <p className={`mt-3 leading-relaxed ${i === 1 ? "text-white/90" : "text-muted"}`}>{m.d}</p>
             </div>
           ))}
         </div>
@@ -83,6 +95,33 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <WhyUs />
+
+      <section className="py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead eyebrow="Our team" title="The people behind every site" text="Experienced hands who have been building in Noida for years." center />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {team.map((t, i) => (
+              <div key={t.name} className="group overflow-hidden rounded-lg border border-line bg-white text-center">
+                <div className="relative aspect-[4/3.6] overflow-hidden bg-navy-900">
+                  <Img src={[IMG.helmet, IMG.workers, IMG.team, IMG.tools][i]} alt="" className="h-full w-full opacity-40 transition-transform duration-500 group-hover:scale-105" />
+                  <span className="absolute inset-0 grid place-items-center">
+                    <span className="grid h-24 w-24 place-items-center rounded-full border-4 border-white bg-accent font-display text-3xl font-extrabold text-white">{t.name.split(" ").map((n) => n[0]).join("")}</span>
+                  </span>
+                </div>
+                <div className="p-6">
+                  <p className="font-display text-lg font-bold text-navy-900">{t.name}</p>
+                  <p className="text-sm font-medium text-accent-dark">{t.role}</p>
+                  <p className="mt-1 text-sm text-muted">{t.exp}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Marquee />
 
       <section className="py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2">
@@ -125,6 +164,21 @@ export default function About() {
         </div>
       </section>
 
+      <section className="bg-sand/60 py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead eyebrow="Client feedback" title="What families & builders say" center />
+          <div className="mt-12"><TestimonialSlider /></div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-28">
+        <div className="container-x">
+          <SectionHead eyebrow="Gallery" title="Life on our sites" center />
+          <div className="mt-12"><Gallery count={8} /></div>
+        </div>
+      </section>
+
+      <Brands />
       <CTABand />
     </>
   );

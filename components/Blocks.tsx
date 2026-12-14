@@ -8,7 +8,7 @@ export function PageHero({ eyebrow, title, text, image, crumbs }: { eyebrow: str
     <section className="relative overflow-hidden bg-navy-900 text-white">
       <Img src={image} alt="" className="absolute inset-0 h-full w-full opacity-30" priority />
       <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/40" />
-      <div className="container-x relative py-16 md:py-24">
+      <div className="container-x relative pb-24 pt-14 md:pb-32 md:pt-20">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">
           {crumbs.map((c, i) => (
             <span key={c.label}>
@@ -49,7 +49,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+      className="fixed bottom-20 right-4 z-40 md:bottom-6 md:right-6 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
     >
       <WhatsApp className="h-7 w-7" />
     </a>
