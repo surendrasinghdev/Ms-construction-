@@ -27,23 +27,23 @@ export function HeroSlider() {
         </div>
       ))}
       {/* Light overlays: photo stays visible, text stays readable */}
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 from-30% via-navy-950/75 to-navy-950/10 lg:bg-gradient-to-r lg:from-navy-950/90 lg:via-navy-950/55 lg:to-navy-950/0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-950/45 via-navy-950/70 to-navy-950 lg:bg-gradient-to-r lg:from-navy-950/90 lg:via-navy-950/55 lg:to-navy-950/0" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy-950/80 to-transparent" />
 
-      <div className="container-x relative grid min-h-[640px] items-end gap-10 pb-28 pt-40 sm:pt-56 md:min-h-[720px] lg:grid-cols-[1.2fr_1fr] lg:items-center lg:pb-32 lg:pt-14">
+      <div className="container-x relative grid items-center gap-10 pb-24 pt-8 sm:pb-28 sm:pt-16 md:min-h-[680px] lg:min-h-[720px] lg:grid-cols-[1.2fr_1fr] lg:pb-32 lg:pt-14">
         <div key={i} className="animate-pop [text-shadow:0_2px_18px_rgba(8,26,44,.55)]">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white ring-1 ring-white/20 backdrop-blur-md">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] sm:px-3.5 sm:py-1.5 sm:text-xs sm:tracking-[0.14em] text-white ring-1 ring-white/20 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />{s.kicker}
           </span>
-          <h1 className="mt-5 font-display text-[2.5rem] font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-[4rem]">
+          <h1 className="mt-4 font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl lg:text-[4rem]">
             {s.title[0]}<br /><span className="text-accent">{s.title[1]}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">{s.text}</p>
-          <div className="mt-8 flex flex-wrap gap-3 [text-shadow:none]">
-            <Link href="/contact/" className="btn btn-primary">Get a free site visit <Arrow /></Link>
-            <a href={`tel:+91${site.contacts[0].phone}`} className="btn border-[1.5px] border-white/70 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"><Phone /> +91 {site.contacts[0].phone}</a>
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-white/90 sm:mt-6 sm:text-lg">{s.text}</p>
+          <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3 [text-shadow:none]">
+            <Link href="/contact/" className="btn btn-primary px-4 sm:px-[1.4rem]">Get a free site visit <Arrow /></Link>
+            <a href={`tel:+91${site.contacts[0].phone}`} className="btn border-[1.5px] border-white/70 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 px-4 sm:px-[1.4rem]"><Phone /> <span className="sm:hidden">Call Now</span><span className="hidden sm:inline">+91 {site.contacts[0].phone}</span></a>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-white">
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-white sm:mt-8 sm:gap-x-6 sm:gap-y-2 sm:text-[0.95rem]">
             {["GST-registered firm", "Stage-wise payments", "Weekly photo updates"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 text-accent" />{t}</li>
             ))}
@@ -61,7 +61,7 @@ export function HeroSlider() {
             ))}
           </div>
           {/* mobile slide dots */}
-          <div className="mt-8 flex items-center gap-3 lg:hidden">
+          <div className="mt-6 flex items-center gap-3 sm:mt-8 lg:hidden">
             {heroSlides.map((_, k) => (
               <button key={k} type="button" aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-1.5 rounded-full transition-all ${k === i ? "w-10 bg-accent" : "w-5 bg-white/50"}`} />
             ))}
