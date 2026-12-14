@@ -4,7 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/Blocks";
-import { BackToTop, EnquiryPopup, MobileActionBar } from "@/components/Extras";
+import { BackToTop, MobileActionBar } from "@/components/Extras";
+import { EnquiryPopup } from "@/components/EnquiryPopup";
 import { Reveal } from "@/components/Reveal";
 
 const display = Archivo({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display-face" });
