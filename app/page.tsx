@@ -35,16 +35,23 @@ export default function Home() {
       <Highlights />
 
       {/* ABOUT */}
-      <section className="py-20 md:py-28">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <div className="relative grid grid-cols-5 gap-4">
+      <section className="py-12 md:py-28">
+        <div className="container-x grid items-center gap-8 lg:gap-14 lg:grid-cols-2">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-lg sm:hidden">
+            <Img src={IMG.workers} alt="Site supervisor checking work" className="h-full w-full" />
+            <div className="absolute bottom-3 left-3 rounded-md bg-navy-900/90 px-3 py-2 text-white">
+              <p className="font-display text-xl font-extrabold leading-none text-accent">{new Date().getFullYear() - site.established}+ yrs</p>
+              <p className="text-[0.65rem] text-white/75">in Noida & NCR</p>
+            </div>
+          </div>
+          <div className="relative hidden grid-cols-5 gap-4 sm:grid">
             <div className="col-span-3 aspect-[3/4] overflow-hidden rounded-lg">
               <Img src={IMG.workers} alt="Site supervisor checking work" className="h-full w-full" />
             </div>
             <div className="col-span-2 flex flex-col gap-4 pt-12">
               <div className="aspect-square overflow-hidden rounded-lg"><Img src={IMG.blueprint} alt="Construction drawings on site" className="h-full w-full" /></div>
               <div className="rounded-lg bg-navy-900 p-5 text-white">
-                <p className="font-display text-4xl font-extrabold text-accent">{new Date().getFullYear() - site.established}+</p>
+                <p className="font-display text-3xl md:text-4xl font-extrabold text-accent">{new Date().getFullYear() - site.established}+</p>
                 <p className="mt-1 text-sm text-white/70">years of work in Noida & NCR</p>
               </div>
             </div>
@@ -55,21 +62,21 @@ export default function Home() {
           </div>
           <div>
             <SectionHead eyebrow="About M S Construction" title="A local contractor you can actually reach on the phone" />
-            <p className="mt-5 text-lg leading-relaxed text-muted">
+            <p className="mt-4 text-[0.95rem] md:mt-5 md:text-lg leading-relaxed text-muted">
               M S Construction started as a small civil and plumbing team in Noida and has grown into a full contracting firm with its own masons,
               shuttering carpenters, bar benders and plumbers. Most of our work still comes the old way - from people whose houses we built
               recommending us to their neighbours.
             </p>
-            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5 md:mt-7 md:gap-3">
               {["Own workforce, not sub-contracted", "Supervisor on every site", "Transparent BOQ & billing", "Work to engineer's drawings", "Branded, ISI-marked material", "Clean & safe site every day"].map((t) => (
-                <li key={t} className="flex items-start gap-3 font-medium text-navy-900"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-white"><Check className="h-3.5 w-3.5" /></span>{t}</li>
+                <li key={t} className="flex items-start gap-2 text-[0.8rem] font-medium leading-snug text-navy-900 md:gap-3 md:text-base"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-white md:h-6 md:w-6"><Check className="h-3 w-3 md:h-3.5 md:w-3.5" /></span>{t}</li>
               ))}
             </ul>
-            <div className="mt-9 flex flex-wrap items-center gap-6 border-t border-line pt-7">
+            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5 md:mt-9 md:gap-6 md:pt-7">
               <div className="flex items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-navy-900 font-display font-bold text-white">MS</span>
                 <div>
-                  <p className="font-display text-lg font-bold text-navy-900">Madhav Singh</p>
+                  <p className="font-display text-base md:text-lg font-bold text-navy-900">Madhav Singh</p>
                   <p className="text-sm text-muted">Proprietor, M S Construction</p>
                 </div>
               </div>
@@ -82,29 +89,29 @@ export default function Home() {
       <Marquee />
 
       {/* SERVICES */}
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-28">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHead eyebrow="What we do" title="One contractor for structure, manpower and plumbing" />
             <Link href="/services/" className="inline-flex items-center gap-2 font-semibold text-accent-dark hover:gap-3">All services <Arrow /></Link>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6 md:mt-12 lg:grid-cols-3">
             {services.map((s, i) => (
               <Link key={s.slug} href={`/services/${s.slug}/`} className="group overflow-hidden rounded-lg border border-line bg-white transition-shadow hover:shadow-xl">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Img src={s.image} alt={s.title} className="h-full w-full transition-transform duration-700 group-hover:scale-110" />
-                  <span className="absolute right-4 top-4 font-display text-4xl font-extrabold text-white/80 drop-shadow">0{i + 1}</span>
+                  <span className="absolute right-2 top-1 font-display text-xl font-extrabold text-white/80 drop-shadow sm:right-4 sm:top-4 md:text-4xl">0{i + 1}</span>
                 </div>
-                <div className="relative p-7 pt-10">
-                  <span className="absolute -top-8 left-7 grid h-16 w-16 place-items-center rounded-md bg-accent text-white shadow-lg transition-colors group-hover:bg-navy-900">
-                    <Icon name={s.icon} className="h-8 w-8" />
+                <div className="relative p-3 pt-7 sm:p-5 sm:pt-10 md:p-7 md:pt-10">
+                  <span className="absolute -top-5 left-3 grid h-10 w-10 place-items-center rounded-md bg-accent text-white shadow-lg transition-colors group-hover:bg-navy-900 sm:-top-8 sm:left-7 sm:h-16 sm:w-16">
+                    <Icon name={s.icon} className="h-5 w-5 sm:h-8 sm:w-8" />
                   </span>
-                  <h3 className="font-display text-xl font-bold text-navy-900">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted">{s.short}</p>
-                  <ul className="mt-4 space-y-1.5 text-sm text-ink">
+                  <h3 className="font-display text-[0.9rem] font-bold leading-snug text-navy-900 sm:text-xl">{s.title}</h3>
+                  <p className="mt-3 hidden leading-relaxed text-muted sm:block">{s.short}</p>
+                  <ul className="mt-4 hidden space-y-1.5 text-sm text-ink sm:block">
                     {s.includes.slice(0, 3).map((x) => <li key={x} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-accent" />{x}</li>)}
                   </ul>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-dark group-hover:gap-3">Read more <Arrow /></span>
+                  <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-accent-dark group-hover:gap-3 sm:mt-6 sm:gap-2 sm:text-sm">Read more <Arrow /></span>
                 </div>
               </Link>
             ))}
@@ -118,18 +125,18 @@ export default function Home() {
       <CalculatorSection />
 
       {/* PROCESS */}
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-28">
         <div className="container-x">
           <SectionHead eyebrow="How we work" title="6 simple steps - from first visit to handover" center />
-          <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-6 grid grid-cols-2 gap-3 md:mt-14 md:gap-6 lg:grid-cols-3">
             {process.map((p, i) => (
-              <li key={p.t} className="group relative overflow-hidden rounded-lg border border-line bg-white p-7 transition-colors hover:border-accent">
-                <span className="absolute -right-2 -top-4 font-display text-8xl font-extrabold text-sand transition-colors group-hover:text-accent-soft">0{i + 1}</span>
-                <span className="relative grid h-14 w-14 place-items-center rounded-full bg-navy-900 text-white">
-                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={p.icon} /></svg>
+              <li key={p.t} className="group relative overflow-hidden rounded-lg border border-line bg-white p-3.5 transition-colors hover:border-accent md:p-7">
+                <span className="absolute -right-1 -top-2 font-display text-5xl font-extrabold md:-right-2 md:-top-4 md:text-8xl text-sand transition-colors group-hover:text-accent-soft">0{i + 1}</span>
+                <span className="relative grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-white md:h-14 md:w-14">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-6 md:w-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={p.icon} /></svg>
                 </span>
-                <h3 className="relative mt-5 font-display text-xl font-bold text-navy-900">Step {i + 1}: {p.t}</h3>
-                <p className="relative mt-3 leading-relaxed text-muted">{p.d}</p>
+                <h3 className="relative mt-3 font-display text-sm font-bold leading-snug text-navy-900 md:mt-5 md:text-xl"><span className="block text-[0.65rem] font-bold uppercase tracking-wider text-accent-dark md:inline md:text-xl md:normal-case md:tracking-normal md:text-navy-900">Step {i + 1}<span className="hidden md:inline">: </span></span>{p.t}</h3>
+                <p className="relative mt-1.5 text-[0.78rem] leading-relaxed text-muted md:mt-3 md:text-base">{p.d}</p>
               </li>
             ))}
           </ol>
@@ -137,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-12 md:py-28">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHead eyebrow="Our projects" title="Projects across Noida & NCR" text="Homes, builder floors, factories and showrooms we have built, staffed or fitted out." />
@@ -150,18 +157,18 @@ export default function Home() {
       <ManpowerBlock />
 
       {/* GALLERY */}
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-28">
         <div className="container-x">
           <SectionHead eyebrow="Site gallery" title="Straight from our sites" text="Tap any photo to view it full screen." center />
-          <div className="mt-12"><Gallery count={8} /></div>
+          <div className="mt-8 md:mt-12"><Gallery count={8} /></div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="bg-sand/60 py-20 md:py-28">
+      <section className="bg-sand/60 py-12 md:py-28">
         <div className="container-x">
           <SectionHead eyebrow="Client feedback" title="What our clients say about us" center />
-          <div className="mt-12"><TestimonialSlider /></div>
+          <div className="mt-8 md:mt-12"><TestimonialSlider /></div>
         </div>
       </section>
 
@@ -179,7 +186,7 @@ export default function Home() {
             {site.contacts.map((c) => (
               <a key={c.phone} href={`tel:+91${c.phone}`} className="flex items-center gap-3 rounded-lg bg-white/10 px-5 py-3 ring-1 ring-white/15 hover:bg-white/15">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-accent"><Phone className="h-5 w-5" /></span>
-                <span><span className="block text-xs text-white/60">{c.name}</span><span className="font-display text-lg font-bold">+91 {c.phone}</span></span>
+                <span><span className="block text-xs text-white/60">{c.name}</span><span className="font-display text-base md:text-lg font-bold">+91 {c.phone}</span></span>
               </a>
             ))}
           </div>
@@ -187,8 +194,8 @@ export default function Home() {
       </section>
 
       {/* FAQ + BLOG */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="container-x grid gap-16 lg:grid-cols-2">
+      <section className="bg-white py-12 md:py-28">
+        <div className="container-x grid gap-10 lg:gap-16 lg:grid-cols-2">
           <div>
             <SectionHead eyebrow="FAQ" title="Questions we hear on every site visit" />
             <div className="mt-8 divide-y divide-line border-y border-line">

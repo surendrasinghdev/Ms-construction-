@@ -29,10 +29,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <article>
         <header className="bg-navy-900 text-white">
-          <div className="container-x max-w-4xl py-14 md:py-20">
+          <div className="container-x max-w-4xl py-10 md:py-20">
             <nav className="text-sm text-white/60"><Link href="/" className="hover:text-white">Home</Link> / <Link href="/blog/" className="hover:text-white">Blog</Link></nav>
             <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-accent">{p.category}</p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight md:text-5xl">{p.title}</h1>
+            <h1 className="mt-3 font-display text-2xl font-extrabold leading-tight md:text-5xl">{p.title}</h1>
             <p className="mt-5 text-white/65">By {p.author} · {formatDate(p.date)} · {p.readTime}</p>
           </div>
         </header>
@@ -41,9 +41,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="mx-auto max-w-3xl py-12 md:py-16">
             <p className="text-xl leading-relaxed text-navy-900">{p.excerpt}</p>
             <div className="prose-ms mt-8 text-[1.06rem]" dangerouslySetInnerHTML={{ __html: html }} />
-            <div className="mt-12 rounded-lg border border-line bg-white p-6 md:flex md:items-center md:justify-between md:gap-6">
+            <div className="mt-8 md:mt-12 rounded-lg border border-line bg-white p-6 md:flex md:items-center md:justify-between md:gap-6">
               <div>
-                <p className="font-display text-lg font-bold text-navy-900">Have a question about your site?</p>
+                <p className="font-display text-base md:text-lg font-bold text-navy-900">Have a question about your site?</p>
                 <p className="mt-1 text-muted">Ask us directly - no obligation.</p>
               </div>
               <Link href="/contact/" className="btn btn-primary mt-4 md:mt-0">Contact us <Arrow /></Link>
@@ -51,7 +51,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
       </article>
-      <section className="bg-white py-16">
+      <section className="bg-white py-10 md:py-16">
         <div className="container-x">
           <h2 className="font-display text-2xl font-extrabold text-navy-900">More from the blog</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">

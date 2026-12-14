@@ -24,7 +24,7 @@ export function CostCalculator() {
 
   return (
     <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-sm lg:grid-cols-[1.1fr_1fr]">
-      <div className="space-y-7 p-6 md:p-10">
+      <div className="space-y-5 p-4 md:space-y-7 md:p-10">
         <div>
           <div className="flex items-baseline justify-between"><label htmlFor="plot" className="font-semibold text-navy-900">Plot size</label><span className="font-display text-xl font-extrabold text-accent-dark">{plot} sq yd</span></div>
           <input id="plot" type="range" min={50} max={500} step={10} value={plot} onChange={(e) => setPlot(+e.target.value)} className="mt-3 w-full" />
@@ -40,7 +40,7 @@ export function CostCalculator() {
         </div>
         <div>
           <p className="font-semibold text-navy-900">Construction package</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-3 gap-2">
             {packages.map((p, k) => (
               <button key={p.name} type="button" onClick={() => setPkg(k)} className={`rounded-md border p-3 text-left transition-colors ${pkg === k ? "border-accent bg-accent-soft" : "border-line hover:border-navy-700"}`}>
                 <span className="block font-semibold text-navy-900">{p.name}</span>
@@ -54,11 +54,11 @@ export function CostCalculator() {
           <span><span className="font-semibold text-navy-900">Add basement</span><span className="block text-sm text-muted">Extra excavation, retaining walls & waterproofing</span></span>
         </label>
       </div>
-      <div className="flex flex-col bg-navy-900 p-6 text-white md:p-10">
+      <div className="flex flex-col bg-navy-900 p-4 text-white md:p-10">
         <p className="text-sm font-semibold uppercase tracking-wider text-white/60">Estimated construction cost</p>
-        <p className="mt-2 font-display text-5xl font-extrabold text-accent md:text-6xl">{lakh(r.total)}</p>
+        <p className="mt-2 font-display text-4xl font-extrabold text-accent md:text-6xl">{lakh(r.total)}</p>
         <p className="mt-2 text-white/70">≈ {Math.round(r.area).toLocaleString("en-IN")} sq ft built-up @ {inr(r.rate)}/sq ft</p>
-        <dl className="mt-8 space-y-3 border-t border-white/10 pt-6 text-[0.95rem]">
+        <dl className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm md:mt-8 md:space-y-3 md:pt-6 md:text-[0.95rem]">
           {[["Structure (RCC, masonry, plaster)", r.structure], ["Finishing (tiles, paint, doors)", r.finishing], ["Plumbing & electrical", r.services]].map(([k, v]) => (
             <div key={k as string} className="flex justify-between gap-4"><dt className="text-white/70">{k}</dt><dd className="font-semibold">{lakh(v as number)}</dd></div>
           ))}
