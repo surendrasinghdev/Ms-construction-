@@ -22,15 +22,32 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const dropRef = useRef<HTMLLIElement>(null);
 
-  useEffect(() => { setMenu(false); setDrop(false); }, [pathname]);
+  const fromMenu = useRef(false);
+  useEffect(() => {
+    setMenu(false); setDrop(false);
+    if (fromMenu.current) {
+      fromMenu.current = false;
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    }
+  }, [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  const headerRef = useRef<HTMLElement>(null);
+  const [menuTop, setMenuTop] = useState(72);
   useEffect(() => {
-    document.body.style.overflow = menu ? "hidden" : "";
+    // Lock page scroll on <html> (not <body>) so the sticky header keeps working.
+    const root = document.documentElement;
+    if (menu) {
+      setMenuTop(Math.max(0, headerRef.current?.getBoundingClientRect().bottom ?? 72));
+      root.style.overflow = "hidden";
+    } else {
+      root.style.overflow = "";
+    }
+    return () => { root.style.overflow = ""; };
   }, [menu]);
   useEffect(() => {
     const close = (e: MouseEvent) => { if (!dropRef.current?.contains(e.target as Node)) setDrop(false); };
@@ -65,7 +82,7 @@ export function Header() {
         </div>
       </div>
 
-      <header className={`sticky top-0 z-50 border-b bg-white transition-shadow ${scrolled ? "border-line shadow-[0_6px_24px_-12px_rgba(15,42,68,.25)]" : "border-transparent"}`}>
+      <header ref={headerRef} className={`sticky top-0 z-50 border-b bg-white transition-shadow ${scrolled ? "border-line shadow-[0_6px_24px_-12px_rgba(15,42,68,.25)]" : "border-transparent"}`}>
         <div className="container-x flex h-[72px] items-center justify-between lg:h-20">
           <Link href="/" aria-label="M S Construction - home"><Logo /></Link>
 
@@ -127,8 +144,8 @@ export function Header() {
         </div>
 
         {/* Mobile / tablet menu */}
-        <div className={`absolute inset-x-0 top-full z-50 h-[calc(100dvh-72px)] overflow-y-auto pb-24 bg-white transition-all lg:hidden ${menu ? "visible opacity-100" : "invisible opacity-0"}`}>
-          <nav aria-label="Mobile" className="container-x py-4">
+        <div style={{ top: menuTop }} className={`fixed inset-x-0 bottom-0 z-50 overflow-y-auto overscroll-contain pb-24 bg-white transition-all lg:hidden ${menu ? "visible opacity-100" : "invisible opacity-0"}`}>
+          <nav aria-label="Mobile" className="container-x py-4" onClickCapture={(e) => { if ((e.target as HTMLElement).closest("a")) { document.documentElement.style.overflow = ""; fromMenu.current = true; } }}>
             <ul className="divide-y divide-line">
               {nav.map((item) =>
                 item.children ? (
