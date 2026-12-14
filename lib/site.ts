@@ -281,9 +281,9 @@ export const nav = [
 ];
 
 export const heroSlides = [
-  { image: IMG.hero, kicker: "Civil contractor · Sector 72, Noida", title: ["Strong structures.", "Straight answers."], text: "From the first excavation to the last tap fitting - homes, builder floors and commercial sites across Noida & NCR, built by our own skilled team." },
-  { image: IMG.house1, kicker: "Turnkey house construction", title: ["Your plot to your", "dream home."], text: "Foundation, structure, plumbing, flooring, paint - one contractor, one schedule, stage-wise payments and weekly photo updates on WhatsApp." },
-  { image: IMG.workers, kicker: "Manpower supply across NCR", title: ["120+ skilled workers.", "Ready in 48 hours."], text: "Masons, shuttering carpenters, bar benders, plumbers and helpers - verified, supervised and billed on one simple invoice." },
+  { label: "Construction", image: IMG.hero, kicker: "Civil contractor · Sector 72, Noida", title: ["Strong structures.", "Straight answers."], text: "From the first excavation to the last tap fitting - homes, builder floors and commercial sites across Noida & NCR, built by our own skilled team." },
+  { label: "Turnkey Homes", image: IMG.house1, kicker: "Turnkey house construction", title: ["Your plot to your", "dream home."], text: "Foundation, structure, plumbing, flooring, paint - one contractor, one schedule, stage-wise payments and weekly photo updates on WhatsApp." },
+  { label: "Manpower", image: IMG.workers, kicker: "Manpower supply across NCR", title: ["120+ skilled workers.", "Ready in 48 hours."], text: "Masons, shuttering carpenters, bar benders, plumbers and helpers - verified, supervised and billed on one simple invoice." },
 ];
 
 export const marquee = ["RCC Structure", "Builder Floors", "Independent Houses", "Manpower Supply", "Plumbing & Sanitation", "Waterproofing", "Renovation", "Factory Sheds", "Tiles & Flooring", "Boundary Walls", "Shuttering", "POP & Painting"];

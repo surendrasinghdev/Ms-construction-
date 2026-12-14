@@ -91,3 +91,4 @@ input[type=range] { accent-color: var(--color-accent); }
 .reveal.reveal-in { opacity: 1; transform: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sheet { from { opacity: 0; transform: translateY(60px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { width: 0; } to { width: 100%; } }

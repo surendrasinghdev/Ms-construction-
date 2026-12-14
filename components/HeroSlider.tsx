@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { heroSlides, site } from "@/lib/site";
+import { IMG, heroSlides, site } from "@/lib/site";
 import { Img } from "./Img";
-import { Arrow, Check, Phone } from "./Icon";
+import { Arrow, Check, Phone, Pin } from "./Icon";
+
+const SLIDE_MS = 6500;
 
 export function HeroSlider() {
   const [i, setI] = useState(0);
@@ -11,57 +13,82 @@ export function HeroSlider() {
   const n = heroSlides.length;
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(() => setI((x) => (x + 1) % n), 6500);
+    const t = setTimeout(() => setI((x) => (x + 1) % n), SLIDE_MS);
     return () => clearTimeout(t);
   }, [i, paused, n]);
   const s = heroSlides[i];
 
   return (
     <section className="relative overflow-hidden bg-navy-950 text-white" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {/* Photos */}
       {heroSlides.map((sl, k) => (
         <div key={k} className={`absolute inset-0 transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} aria-hidden={k !== i}>
           <Img src={sl.image} alt="" className={`h-full w-full ${k === i ? "kenburns" : ""}`} priority={k === 0} />
         </div>
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/30" />
-      <div className="grid-lines absolute inset-0" />
+      {/* Light overlays: photo stays visible, text stays readable */}
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 from-30% via-navy-950/75 to-navy-950/10 lg:bg-gradient-to-r lg:from-navy-950/90 lg:via-navy-950/55 lg:to-navy-950/0" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy-950/80 to-transparent" />
 
-      <div className="container-x relative grid min-h-[600px] items-center gap-10 pb-28 pt-14 md:min-h-[680px] lg:grid-cols-[1.25fr_1fr] lg:pb-36">
-        <div key={i} className="animate-pop">
-          <span className="eyebrow light">{s.kicker}</span>
+      <div className="container-x relative grid min-h-[640px] items-end gap-10 pb-28 pt-40 sm:pt-56 md:min-h-[720px] lg:grid-cols-[1.2fr_1fr] lg:items-center lg:pb-32 lg:pt-14">
+        <div key={i} className="animate-pop [text-shadow:0_2px_18px_rgba(8,26,44,.55)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white ring-1 ring-white/20 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />{s.kicker}
+          </span>
           <h1 className="mt-5 font-display text-[2.5rem] font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-[4rem]">
             {s.title[0]}<br /><span className="text-accent">{s.title[1]}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{s.text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">{s.text}</p>
+          <div className="mt-8 flex flex-wrap gap-3 [text-shadow:none]">
             <Link href="/contact/" className="btn btn-primary">Get a free site visit <Arrow /></Link>
-            <a href={`tel:+91${site.contacts[0].phone}`} className="btn btn-outline text-white"><Phone /> +91 {site.contacts[0].phone}</a>
+            <a href={`tel:+91${site.contacts[0].phone}`} className="btn border-[1.5px] border-white/70 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"><Phone /> +91 {site.contacts[0].phone}</a>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-white/85">
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-white">
             {["GST-registered firm", "Stage-wise payments", "Weekly photo updates"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 text-accent" />{t}</li>
             ))}
           </ul>
-          <div className="mt-8 flex items-center gap-3">
-            {heroSlides.map((_, k) => (
-              <button key={k} type="button" aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-1.5 rounded-full transition-all ${k === i ? "w-10 bg-accent" : "w-5 bg-white/40 hover:bg-white/70"}`} />
+          {/* desktop: slide photo thumbnails */}
+          <div className="mt-10 hidden gap-3 lg:flex [text-shadow:none]">
+            {heroSlides.map((sl, k) => (
+              <button key={k} type="button" onClick={() => setI(k)} aria-label={`Show ${sl.label}`}
+                className={`group relative h-16 w-28 overflow-hidden rounded-lg text-left ring-2 transition-all ${k === i ? "ring-accent" : "ring-white/20 opacity-75 hover:opacity-100"}`}>
+                <Img src={sl.image.map((u) => u.replace(/w=\d+/, "w=300"))} alt="" className="h-full w-full" />
+                <span className="absolute inset-0 bg-gradient-to-t from-navy-950/90 to-transparent" />
+                <span className="absolute bottom-1.5 left-2 text-[0.7rem] font-bold">{sl.label}</span>
+                {k === i && !paused && <span className="absolute bottom-0 left-0 h-0.5 bg-accent" style={{ animation: `grow ${SLIDE_MS}ms linear forwards` }} />}
+              </button>
             ))}
-            <span className="ml-2 font-display text-sm text-white/60">0{i + 1} / 0{n}</span>
+          </div>
+          {/* mobile slide dots */}
+          <div className="mt-8 flex items-center gap-3 lg:hidden">
+            {heroSlides.map((_, k) => (
+              <button key={k} type="button" aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-1.5 rounded-full transition-all ${k === i ? "w-10 bg-accent" : "w-5 bg-white/50"}`} />
+            ))}
           </div>
         </div>
 
-        <div className="hidden justify-end lg:flex">
-          <div className="w-80 rounded-lg bg-white p-6 text-ink shadow-2xl">
+        {/* Desktop: recent project photo + live site card */}
+        <div className="relative hidden h-[480px] lg:block">
+          <figure className="absolute right-10 top-0 w-[330px] rotate-[3deg] rounded-md bg-white p-3 pb-4 text-ink shadow-[0_30px_60px_-15px_rgba(0,0,0,.6)] transition-transform duration-500 hover:rotate-0">
+            <div className="aspect-[4/3] overflow-hidden rounded-sm">
+              <Img src={IMG.house2} alt="Independent villa handed over in Sector 50, Noida" className="h-full w-full" />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between text-sm">
+              <span className="flex items-center gap-1.5 font-semibold text-navy-900"><Pin className="h-4 w-4 text-accent" />Villa, Sector 50 Noida</span>
+              <span className="text-xs text-muted">Handed over</span>
+            </figcaption>
+          </figure>
+          <div className="absolute -bottom-2 left-0 w-72 rounded-lg bg-white p-5 text-ink shadow-2xl">
             <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
               <span className="flex items-center gap-2"><span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />On site now</span>
               <span>Sector 72</span>
             </div>
             <p className="mt-2 font-display text-lg font-bold text-navy-900">G+3 Builder Floor</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className="h-full w-[72%] rounded-full bg-accent" /></div>
-            <p className="mt-2 text-sm text-muted">3rd slab cast · brickwork in progress</p>
-            <div className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
+            <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3 text-center">
               {[["24", "Workers"], ["142", "Days"], ["72%", "Done"]].map(([a, b]) => (
-                <div key={b}><p className="font-display text-xl font-extrabold text-navy-900">{a}</p><p className="text-xs text-muted">{b}</p></div>
+                <div key={b}><p className="font-display text-lg font-extrabold text-navy-900">{a}</p><p className="text-xs text-muted">{b}</p></div>
               ))}
             </div>
           </div>
