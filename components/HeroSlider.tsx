@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { IMG, heroSlides, site } from "@/lib/site";
+import { IMG, WORK, heroSlides, site } from "@/lib/site";
 import { Img } from "./Img";
 import { Arrow, Check, Phone, Pin } from "./Icon";
 
@@ -43,7 +43,18 @@ export function HeroSlider() {
             <Link href="/contact/" className="btn btn-primary px-4 sm:px-[1.4rem]">Get a free site visit <Arrow /></Link>
             <a href={`tel:+91${site.contacts[0].phone}`} className="btn border-[1.5px] border-white/70 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 px-4 sm:px-[1.4rem]"><Phone /> <span className="sm:hidden">Call Now</span><span className="hidden sm:inline">+91 {site.contacts[0].phone}</span></a>
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-white sm:mt-8 sm:gap-x-6 sm:gap-y-2 sm:text-[0.95rem]">
+          <a href={`tel:+91${site.contacts[0].phone}`} className="group mt-5 inline-flex items-center gap-3 rounded-full bg-white/10 py-1.5 pl-1.5 pr-5 ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/15 sm:mt-7 [text-shadow:none]">
+            <span className="relative shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={WORK.owner} alt="Madhav Singh, Proprietor of M S Construction" className="h-12 w-12 rounded-full object-cover ring-2 ring-accent-light sm:h-14 sm:w-14" />
+              <span className="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent text-white ring-2 ring-navy-950"><Check className="h-3 w-3" /></span>
+            </span>
+            <span className="leading-tight">
+              <span className="block font-display text-[0.95rem] font-bold text-white sm:text-base">Madhav Singh <span className="text-xs font-semibold text-accent-light sm:text-sm">· Proprietor</span></span>
+              <span className="mt-0.5 block text-xs text-white/80 sm:text-sm"><span className="sm:hidden">Checks every site personally</span><span className="hidden sm:inline">Personally checks every site - talk to me directly</span></span>
+            </span>
+          </a>
+          <ul className="mt-6 hidden flex-wrap sm:flex gap-x-5 gap-y-1.5 text-sm text-white sm:mt-8 sm:gap-x-6 sm:gap-y-2 sm:text-[0.95rem]">
             {["GST-registered firm", "Stage-wise payments", "Weekly photo updates"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 text-accent-light" />{t}</li>
             ))}
