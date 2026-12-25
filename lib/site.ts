@@ -32,6 +32,8 @@ export const WORK = {
   facadeModern: w("facade-modern"), structureG4: w("structure-g4"), structureStreet: w("structure-street"),
   structureFront: w("structure-front"), structureSide: w("structure-side"), pgBuilding: w("pg-building"),
   brickHouse: w("brick-house"), brickHouse2: w("brick-house-2"), gableHouse: w("gable-house"),
+  villaDusk: w("villa-dusk"), modernWhiteFull: w("modern-white-full"), louverFacade: w("louver-facade"),
+  marbleFacade: w("marble-facade"),
   owner: w("owner"),
 };
 
@@ -232,9 +234,12 @@ export const services: Service[] = [
 
 export const projects = [
   { title: "Modern Villa with Stone Cladding", place: "Sector 72, Noida", type: "Residential", year: "2026", image: [WORK.villaFront, ...IMG.house1.slice(1)], status: "Completed" },
-  { title: "Builder Floor with Wooden Louvers", place: "Sector 50, Noida", type: "Residential", year: "2025", image: [WORK.modernWhite, ...IMG.house2.slice(1)], status: "Completed" },
+  { title: "Builder Floor with Wooden Louvers", place: "Sector 50, Noida", type: "Residential", year: "2025", image: [WORK.modernWhiteFull, ...IMG.house2.slice(1)], status: "Completed" },
   { title: "G+3 Luxury Builder Floor", place: "Sector 44, Noida", type: "Residential", year: "2025", image: [WORK.facadeModern, ...IMG.house3.slice(1)], status: "Completed" },
   { title: "Villa - Elevation & Finishing", place: "Sector 72, Noida", type: "Residential", year: "2026", image: [WORK.villaSide, ...IMG.house4.slice(1)], status: "Completed" },
+  { title: "Black Marble Facade Builder Floor", place: "Sector 27, Noida", type: "Residential", year: "2026", image: [WORK.marbleFacade, ...IMG.house3.slice(1)], status: "Ongoing" },
+  { title: "Fluted Louver & Glass Elevation", place: "Sector 27, Noida", type: "Renovation", year: "2026", image: [WORK.louverFacade, ...IMG.house4.slice(1)], status: "Ongoing" },
+  { title: "Villa - Facade & Profile Lighting", place: "Sector 72, Noida", type: "Residential", year: "2026", image: [WORK.villaDusk, ...IMG.house1.slice(1)], status: "Completed" },
   { title: "Co-living PG Building, G+4", place: "Sector 104, Noida", type: "Commercial", year: "2024", image: [WORK.pgBuilding, ...IMG.apartment.slice(1)], status: "Completed" },
   { title: "G+5 RCC Frame & Brickwork", place: "Hazipur, Sector 104, Noida", type: "Commercial", year: "2026", image: [WORK.structureG4, ...IMG.site.slice(1)], status: "Ongoing" },
   { title: "Multi-storey Structure Work", place: "Sector 104, Noida", type: "Commercial", year: "2026", image: [WORK.structureStreet, ...IMG.building.slice(1)], status: "Ongoing" },
@@ -364,6 +369,7 @@ export const team = [
 ];
 
 export const gallery = [
-  WORK.villaFront, WORK.villaDriveway, WORK.structureG4, WORK.modernWhite, WORK.villaProgress, WORK.pgBuilding,
-  WORK.brickHouse2, WORK.facadeModern, WORK.villaEvening, WORK.structureSide, WORK.gableHouse, WORK.structureFront,
+  WORK.villaFront, WORK.villaDriveway, WORK.marbleFacade, WORK.modernWhiteFull, WORK.villaProgress, WORK.structureG4,
+  WORK.villaDusk, WORK.facadeModern, WORK.pgBuilding, WORK.louverFacade, WORK.brickHouse2, WORK.villaEvening,
+  WORK.structureSide, WORK.gableHouse, WORK.villaSide,
 ].map((src) => [src]);
