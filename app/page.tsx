@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IMG, services, site } from "@/lib/site";
+import { IMG, WORK, services, site } from "@/lib/site";
 import { posts, formatDate } from "@/lib/posts";
 import { Img } from "@/components/Img";
 import { Arrow, Check, Icon, Phone } from "@/components/Icon";
@@ -74,7 +74,8 @@ export default function Home() {
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5 md:mt-9 md:gap-6 md:pt-7">
               <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-navy-900 font-display font-bold text-white">MS</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={WORK.owner} alt="Madhav Singh" className="h-12 w-12 rounded-full object-cover ring-2 ring-white shadow" loading="lazy" />
                 <div>
                   <p className="font-display text-base md:text-lg font-bold text-navy-900">Madhav Singh</p>
                   <p className="text-sm text-muted">Proprietor, M S Construction</p>
@@ -160,7 +161,7 @@ export default function Home() {
       <section className="py-12 md:py-28">
         <div className="container-x">
           <SectionHead eyebrow="Site gallery" title="Straight from our sites" text="Tap any photo to view it full screen." center />
-          <div className="mt-8 md:mt-12"><Gallery count={8} /></div>
+          <div className="mt-8 md:mt-12"><Gallery count={9} /></div>
         </div>
       </section>
 

@@ -24,25 +24,36 @@ export const site = {
 const u = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
+// Real photos from M S Construction sites (public/images/work).
+const w = (n: string) => asset(`/images/work/${n}.jpg`);
+export const WORK = {
+  villaFront: w("villa-front"), villaDriveway: w("villa-driveway"), villaProgress: w("villa-progress"),
+  villaSide: w("villa-side"), villaEvening: w("villa-evening"), modernWhite: w("modern-white"),
+  facadeModern: w("facade-modern"), structureG4: w("structure-g4"), structureStreet: w("structure-street"),
+  structureFront: w("structure-front"), structureSide: w("structure-side"), pgBuilding: w("pg-building"),
+  brickHouse: w("brick-house"), brickHouse2: w("brick-house-2"), gableHouse: w("gable-house"),
+  owner: w("owner"),
+};
+
 // Every image is a list: if the first one fails to load the next is tried.
 export const IMG = {
-  hero: [u("1541888946425-d81bb19240f5", 2000), u("1504307651254-35680f356dfd", 2000), u("1503387762-592deb58ef4e", 2000)],
-  site: [u("1504307651254-35680f356dfd"), u("1541888946425-d81bb19240f5")],
+  hero: [WORK.villaFront, u("1541888946425-d81bb19240f5", 2000), u("1504307651254-35680f356dfd", 2000), u("1503387762-592deb58ef4e", 2000)],
+  site: [WORK.structureG4, u("1504307651254-35680f356dfd"), u("1541888946425-d81bb19240f5")],
   blueprint: [u("1503387762-592deb58ef4e"), u("1531834685032-c34bf0d84c77")],
-  workers: [u("1581094794329-c8112a89af12"), u("1589939705384-5185137a7f0f"), u("1504307651254-35680f356dfd")],
+  workers: [WORK.villaDriveway, u("1581094794329-c8112a89af12"), u("1589939705384-5185137a7f0f"), u("1504307651254-35680f356dfd")],
   helmet: [u("1589939705384-5185137a7f0f"), u("1581094794329-c8112a89af12")],
-  crane: [u("1429497419816-9ca5cfb4571a"), u("1541888946425-d81bb19240f5")],
-  house1: [u("1600585154340-be6161a56a0c"), u("1600596542815-ffad4c1539a9")],
-  house2: [u("1600596542815-ffad4c1539a9"), u("1512917774080-9991f1c4c750")],
-  house3: [u("1512917774080-9991f1c4c750"), u("1600585154340-be6161a56a0c")],
-  house4: [u("1560518883-ce09059eeffa"), u("1600585154340-be6161a56a0c")],
-  apartment: [u("1545324418-cc1a3fa10c00"), u("1486406146926-c627a92ad1ab")],
-  commercial: [u("1486406146926-c627a92ad1ab"), u("1487958449943-2429e8be8625")],
-  building: [u("1487958449943-2429e8be8625"), u("1486406146926-c627a92ad1ab")],
+  crane: [WORK.structureFront, u("1429497419816-9ca5cfb4571a"), u("1541888946425-d81bb19240f5")],
+  house1: [WORK.villaFront, u("1600585154340-be6161a56a0c"), u("1600596542815-ffad4c1539a9")],
+  house2: [WORK.modernWhite, u("1600596542815-ffad4c1539a9"), u("1512917774080-9991f1c4c750")],
+  house3: [WORK.facadeModern, u("1512917774080-9991f1c4c750"), u("1600585154340-be6161a56a0c")],
+  house4: [WORK.villaSide, u("1560518883-ce09059eeffa"), u("1600585154340-be6161a56a0c")],
+  apartment: [WORK.pgBuilding, u("1545324418-cc1a3fa10c00"), u("1486406146926-c627a92ad1ab")],
+  commercial: [WORK.pgBuilding, u("1486406146926-c627a92ad1ab"), u("1487958449943-2429e8be8625")],
+  building: [WORK.structureStreet, u("1487958449943-2429e8be8625"), u("1486406146926-c627a92ad1ab")],
   plumbing: [u("1585704032915-c3400ca199e7"), u("1607472586893-edb57bdc0e39"), u("1504917595217-d4dc5ebe6122")],
   pipes: [u("1607472586893-edb57bdc0e39"), u("1585704032915-c3400ca199e7")],
   interior: [u("1600607687939-ce8a6c25118c"), u("1600566753190-17f0baa2a6c3")],
-  kitchen: [u("1556909114-f6e7ad7d3136"), u("1600607687939-ce8a6c25118c")],
+  kitchen: [WORK.brickHouse, u("1556909114-f6e7ad7d3136"), u("1600607687939-ce8a6c25118c")],
   tools: [u("1504917595217-d4dc5ebe6122"), u("1581094794329-c8112a89af12")],
   team: [u("1531834685032-c34bf0d84c77"), u("1503387762-592deb58ef4e")],
 };
@@ -198,7 +209,7 @@ export const services: Service[] = [
     title: "Renovation & Finishing",
     short: "Tiles, flooring, POP, paint, waterproofing and complete home makeovers.",
     icon: "renovation",
-    image: IMG.interior,
+    image: [WORK.gableHouse, ...IMG.interior],
     intro:
       "Renovating a lived-in home needs a careful team - dust control, a clean site every evening and a schedule that lets your family keep living there.",
     body:
@@ -220,15 +231,15 @@ export const services: Service[] = [
 ];
 
 export const projects = [
-  { title: "G+3 Builder Floor", place: "Sector 72, Noida", type: "Residential", year: "2026", image: IMG.house1, status: "Ongoing" },
-  { title: "Independent Villa, 300 sq yd", place: "Sector 50, Noida", type: "Residential", year: "2025", image: IMG.house2, status: "Completed" },
-  { title: "Factory Shed & Flooring", place: "Sector 63, Noida", type: "Industrial", year: "2025", image: IMG.crane, status: "Completed" },
-  { title: "Showroom Civil Fit-out", place: "Sector 18, Noida", type: "Commercial", year: "2024", image: IMG.commercial, status: "Completed" },
-  { title: "Residential Society Plumbing", place: "Greater Noida West", type: "Plumbing", year: "2024", image: IMG.apartment, status: "Completed" },
-  { title: "Duplex Renovation", place: "Indirapuram, Ghaziabad", type: "Renovation", year: "2024", image: IMG.kitchen, status: "Completed" },
-  { title: "Corner Plot Residence", place: "Sector 41, Noida", type: "Residential", year: "2024", image: IMG.house3, status: "Completed" },
-  { title: "Warehouse Extension", place: "Ecotech-3, Greater Noida", type: "Industrial", year: "2023", image: IMG.site, status: "Completed" },
-  { title: "Office Floor Renovation", place: "Sector 132, Noida", type: "Commercial", year: "2023", image: IMG.interior, status: "Completed" },
+  { title: "Modern Villa with Stone Cladding", place: "Sector 72, Noida", type: "Residential", year: "2026", image: [WORK.villaFront, ...IMG.house1.slice(1)], status: "Completed" },
+  { title: "Builder Floor with Wooden Louvers", place: "Sector 50, Noida", type: "Residential", year: "2025", image: [WORK.modernWhite, ...IMG.house2.slice(1)], status: "Completed" },
+  { title: "G+3 Luxury Builder Floor", place: "Sector 44, Noida", type: "Residential", year: "2025", image: [WORK.facadeModern, ...IMG.house3.slice(1)], status: "Completed" },
+  { title: "Villa - Elevation & Finishing", place: "Sector 72, Noida", type: "Residential", year: "2026", image: [WORK.villaSide, ...IMG.house4.slice(1)], status: "Completed" },
+  { title: "Co-living PG Building, G+4", place: "Sector 104, Noida", type: "Commercial", year: "2024", image: [WORK.pgBuilding, ...IMG.apartment.slice(1)], status: "Completed" },
+  { title: "G+5 RCC Frame & Brickwork", place: "Hazipur, Sector 104, Noida", type: "Commercial", year: "2026", image: [WORK.structureG4, ...IMG.site.slice(1)], status: "Ongoing" },
+  { title: "Multi-storey Structure Work", place: "Sector 104, Noida", type: "Commercial", year: "2026", image: [WORK.structureStreet, ...IMG.building.slice(1)], status: "Ongoing" },
+  { title: "Brick-tile Elevation & Roofing", place: "Sector 41, Noida", type: "Renovation", year: "2026", image: [WORK.brickHouse, ...IMG.kitchen.slice(1)], status: "Ongoing" },
+  { title: "Gable-roof Duplex Facade", place: "Sector 41, Noida", type: "Renovation", year: "2025", image: [WORK.gableHouse, ...IMG.house3.slice(1)], status: "Completed" },
 ];
 
 export const testimonials = [
@@ -282,7 +293,7 @@ export const nav = [
 
 export const heroSlides = [
   { label: "Construction", image: IMG.hero, kicker: "Civil contractor · Sector 72, Noida", title: ["Strong structures.", "Straight answers."], text: "From the first excavation to the last tap fitting - homes, builder floors and commercial sites across Noida & NCR, built by our own skilled team." },
-  { label: "Turnkey Homes", image: IMG.house1, kicker: "Turnkey house construction", title: ["Your plot to your", "dream home."], text: "Foundation, structure, plumbing, flooring, paint - one contractor, one schedule, stage-wise payments and weekly photo updates on WhatsApp." },
+  { label: "Turnkey Homes", image: IMG.house2, kicker: "Turnkey house construction", title: ["Your plot to your", "dream home."], text: "Foundation, structure, plumbing, flooring, paint - one contractor, one schedule, stage-wise payments and weekly photo updates on WhatsApp." },
   { label: "Manpower", image: IMG.workers, kicker: "Manpower supply across NCR", title: ["120+ skilled workers.", "Ready in 48 hours."], text: "Masons, shuttering carpenters, bar benders, plumbers and helpers - verified, supervised and billed on one simple invoice." },
 ];
 
@@ -346,10 +357,13 @@ export const manpower = [
 ];
 
 export const team = [
-  { name: "Madhav Singh", role: "Proprietor & Project Head", exp: "20+ yrs experience" },
+  { name: "Madhav Singh", role: "Proprietor & Project Head", exp: "20+ yrs experience", photo: WORK.owner },
   { name: "Dinesh", role: "Manpower & Site Coordination", exp: "12+ yrs experience" },
   { name: "Ramesh Yadav", role: "Senior Site Supervisor", exp: "15+ yrs experience" },
   { name: "Suresh Kumar", role: "Plumbing Head", exp: "10+ yrs experience" },
 ];
 
-export const gallery = [IMG.site, IMG.house2, IMG.crane, IMG.interior, IMG.blueprint, IMG.apartment, IMG.helmet, IMG.kitchen, IMG.commercial, IMG.plumbing, IMG.house4, IMG.building];
+export const gallery = [
+  WORK.villaFront, WORK.villaDriveway, WORK.structureG4, WORK.modernWhite, WORK.villaProgress, WORK.pgBuilding,
+  WORK.brickHouse2, WORK.facadeModern, WORK.villaEvening, WORK.structureSide, WORK.gableHouse, WORK.structureFront,
+].map((src) => [src]);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IMG, site, team } from "@/lib/site";
+import { IMG, WORK, site, team } from "@/lib/site";
 import { Brands, Marquee, StatsBand, WhyUs } from "@/components/Sections";
 import { Gallery } from "@/components/Gallery";
 import { TestimonialSlider } from "@/components/TestimonialSlider";
@@ -36,7 +36,7 @@ export default function About() {
       <section className="py-12 md:py-28">
         <div className="container-x grid items-start gap-8 lg:gap-14 lg:grid-cols-[1fr_1.1fr]">
           <div className="aspect-[4/5] overflow-hidden rounded-lg lg:sticky lg:top-28">
-            <Img src={IMG.helmet} alt="M S Construction site supervisor" className="h-full w-full" />
+            <Img src={[WORK.villaProgress, ...IMG.helmet]} alt="Villa under construction by M S Construction, Sector 72 Noida" className="h-full w-full" />
           </div>
           <div>
             <SectionHead eyebrow="Our story" title="From repair jobs to complete buildings" />
@@ -48,7 +48,12 @@ export default function About() {
             <div className="mt-6 grid grid-cols-2 gap-3 md:mt-10 md:gap-4">
               {site.contacts.map((c) => (
                 <div key={c.phone} className="rounded-lg border border-line bg-white p-3.5 md:p-6">
-                  <div className="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-base md:h-14 md:w-14 md:text-xl font-bold text-white">{c.name.split(" ").map((n) => n[0]).join("")}</div>
+                  {c.name === "Madhav Singh" ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={WORK.owner} alt="Madhav Singh, Proprietor" className="h-10 w-10 rounded-full object-cover md:h-14 md:w-14" loading="lazy" />
+                  ) : (
+                    <div className="grid h-10 w-10 place-items-center rounded-full bg-navy-900 font-display text-base md:h-14 md:w-14 md:text-xl font-bold text-white">{c.name.split(" ").map((n) => n[0]).join("")}</div>
+                  )}
                   <p className="mt-4 font-display text-base md:text-lg font-bold text-navy-900">{c.name}</p>
                   <p className="text-sm text-muted">{c.role}</p>
                   <a href={`tel:+91${c.phone}`} className="mt-1.5 inline-block py-2 font-semibold text-accent-dark">+91 {c.phone}</a>
@@ -107,10 +112,16 @@ export default function About() {
             {team.map((t, i) => (
               <div key={t.name} className="group overflow-hidden rounded-lg border border-line bg-white text-center">
                 <div className="relative aspect-[4/3.6] overflow-hidden bg-navy-900">
+                  {"photo" in t && t.photo ? (
+                    <Img src={[t.photo]} alt={`${t.name}, ${t.role}`} className="h-full w-full object-[center_30%] transition-transform duration-500 group-hover:scale-105" />
+                  ) : (
+                    <>
                   <Img src={[IMG.helmet, IMG.workers, IMG.team, IMG.tools][i]} alt="" className="h-full w-full opacity-40 transition-transform duration-500 group-hover:scale-105" />
                   <span className="absolute inset-0 grid place-items-center">
                     <span className="grid h-14 w-14 place-items-center rounded-full border-[3px] md:h-24 md:w-24 md:border-4 border-white bg-accent font-display text-lg md:text-3xl font-extrabold text-white">{t.name.split(" ").map((n) => n[0]).join("")}</span>
                   </span>
+                    </>
+                  )}
                 </div>
                 <div className="p-3 md:p-6">
                   <p className="font-display text-sm md:text-lg font-bold text-navy-900">{t.name}</p>
@@ -176,7 +187,7 @@ export default function About() {
       <section className="py-12 md:py-28">
         <div className="container-x">
           <SectionHead eyebrow="Gallery" title="Life on our sites" center />
-          <div className="mt-8 md:mt-12"><Gallery count={8} /></div>
+          <div className="mt-8 md:mt-12"><Gallery count={9} /></div>
         </div>
       </section>
 

@@ -118,7 +118,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="py-12 md:py-28">
         <div className="container-x">
           <SectionHead eyebrow="Work gallery" title={`${s.title} - from our sites`} center />
-          <div className="mt-8 md:mt-12"><Gallery count={8} /></div>
+          <div className="mt-8 md:mt-12"><Gallery count={9} /></div>
         </div>
       </section>
       <StatsBand />

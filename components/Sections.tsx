@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { IMG, areas, brands, highlights, manpower, marquee, packages, site, stats, whyUs } from "@/lib/site";
+import { IMG, WORK, areas, brands, highlights, manpower, marquee, packages, site, stats, whyUs } from "@/lib/site";
 import { Img } from "./Img";
 import { Counter } from "./Counter";
 import { CostCalculator } from "./CostCalculator";
@@ -67,7 +67,7 @@ export function WhyUs() {
           <h2 className="mt-4 font-display text-2xl font-extrabold leading-tight md:text-[2.6rem]">8 reasons Noida families trust M S Construction</h2>
           <p className="mt-3 text-[0.95rem] md:mt-5 md:text-lg leading-relaxed text-white/70">Building a house is the biggest investment most families make. Here's what you get when you hand your site to us.</p>
           <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-lg lg:block">
-            <Img src={IMG.helmet} alt="Site engineer at work" className="h-full w-full" />
+            <Img src={[WORK.structureSide, ...IMG.helmet]} alt="Multi-storey structure work by M S Construction" className="h-full w-full" />
             <div className="absolute bottom-4 left-4 rounded-md bg-accent px-4 py-3">
               <p className="font-display text-2xl md:text-3xl font-extrabold">100%</p>
               <p className="text-sm">work to engineer's drawings</p>

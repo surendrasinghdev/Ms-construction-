@@ -12,18 +12,21 @@ export const metadata: Metadata = {
 };
 
 export default function Projects() {
-  const counts = ["Residential", "Commercial", "Industrial", "Plumbing", "Renovation"].map((t) => ({ t, n: projects.filter((p) => p.type === t).length }));
+  const counts = [
+    ...["Residential", "Commercial", "Renovation"].map((t) => ({ t, n: projects.filter((p) => p.type === t).length, s: "featured here" })),
+    { t: "Ongoing now", n: projects.filter((p) => p.status === "Ongoing").length, s: "sites running" },
+  ];
   return (
     <>
-      <PageHero eyebrow="Our projects" title="Work that speaks for itself" text="Builder floors, villas, factory sheds, showrooms and society plumbing - a look at what we have delivered across NCR." image={IMG.apartment} crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
+      <PageHero eyebrow="Our projects" title="Work that speaks for itself" text="Villas, builder floors, multi-storey buildings and elevation work - real photos from our own sites across Noida." image={IMG.apartment} crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
       <section className="py-10 md:py-24">
         <div className="container-x">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {counts.map((c) => (
               <div key={c.t} className="rounded-lg border border-line bg-white p-3 md:p-5">
                 <p className="font-display text-2xl md:text-3xl font-extrabold text-accent">{String(c.n).padStart(2, "0")}</p>
                 <p className="mt-1 font-semibold text-navy-900">{c.t}</p>
-                <p className="text-xs text-muted">featured here</p>
+                <p className="text-xs text-muted">{c.s}</p>
               </div>
             ))}
           </div>

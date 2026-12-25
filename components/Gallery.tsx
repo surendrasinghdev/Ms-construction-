@@ -18,10 +18,10 @@ export function Gallery({ count = gallery.length }: { count?: number }) {
   }, [open, items.length]);
   return (
     <>
-      <div className="grid auto-rows-[96px] grid-cols-3 gap-2 sm:auto-rows-[140px] md:auto-rows-[200px] md:grid-cols-4 md:gap-3">
+      <div className="grid grid-flow-dense auto-rows-[96px] grid-cols-3 gap-2 sm:auto-rows-[140px] md:auto-rows-[200px] md:grid-cols-4 md:gap-3">
         {items.map((src, k) => (
           <button key={k} type="button" onClick={() => setOpen(k)} aria-label={`Open photo ${k + 1}`}
-            className={`group relative overflow-hidden rounded-lg ${k % 5 === 0 ? "row-span-2" : ""} ${k % 7 === 3 ? "md:col-span-2" : ""}`}>
+            className={`group relative overflow-hidden rounded-lg ${k === 0 ? "col-span-2 row-span-2" : ""} ${k === 7 && (items.length + 3) % 4 !== 0 ? "md:col-span-2" : ""}`}>
             <Img src={src} alt={`Site photo ${k + 1}`} className="h-full w-full transition-transform duration-500 group-hover:scale-110" />
             <span className="absolute inset-0 grid place-items-center bg-navy-950/0 text-2xl md:text-3xl text-white opacity-0 transition-all group-hover:bg-navy-950/50 group-hover:opacity-100">+</span>
           </button>

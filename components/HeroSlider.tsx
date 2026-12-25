@@ -72,10 +72,10 @@ export function HeroSlider() {
         <div className="relative hidden h-[480px] lg:block">
           <figure className="absolute right-10 top-0 w-[330px] rotate-[3deg] rounded-md bg-white p-3 pb-4 text-ink shadow-[0_30px_60px_-15px_rgba(0,0,0,.6)] transition-transform duration-500 hover:rotate-0">
             <div className="aspect-[4/3] overflow-hidden rounded-sm">
-              <Img src={IMG.house2} alt="Independent villa handed over in Sector 50, Noida" className="h-full w-full" />
+              <Img src={IMG.house3} alt="Builder floor handed over in Sector 44, Noida" className="h-full w-full" />
             </div>
             <figcaption className="mt-3 flex items-center justify-between text-sm">
-              <span className="flex items-center gap-1.5 font-semibold text-navy-900"><Pin className="h-4 w-4 text-accent" />Villa, Sector 50 Noida</span>
+              <span className="flex items-center gap-1.5 font-semibold text-navy-900"><Pin className="h-4 w-4 text-accent" />Builder floor, Sector 44 Noida</span>
               <span className="text-xs text-muted">Handed over</span>
             </figcaption>
           </figure>
