@@ -113,7 +113,7 @@ export default function About() {
               <div key={t.name} className="group overflow-hidden rounded-lg border border-line bg-white text-center">
                 <div className="relative aspect-[4/3.6] overflow-hidden bg-navy-900">
                   {"photo" in t && t.photo ? (
-                    <Img src={[t.photo]} alt={`${t.name}, ${t.role}`} className="h-full w-full object-[center_30%] transition-transform duration-500 group-hover:scale-105" />
+                    <Img src={[t.photo]} alt={`${t.name}, ${t.role}`} className="h-full w-full" />
                   ) : (
                     <>
                   <Img src={[IMG.helmet, IMG.workers, IMG.team, IMG.tools][i]} alt="" className="h-full w-full opacity-40 transition-transform duration-500 group-hover:scale-105" />

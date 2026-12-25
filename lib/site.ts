@@ -34,7 +34,7 @@ export const WORK = {
   brickHouse: w("brick-house"), brickHouse2: w("brick-house-2"), gableHouse: w("gable-house"),
   villaDusk: w("villa-dusk"), modernWhiteFull: w("modern-white-full"), louverFacade: w("louver-facade"),
   marbleFacade: w("marble-facade"),
-  owner: w("owner"),
+  owner: w("owner-avatar"), ownerCard: w("owner-card"),
 };
 
 // Every image is a list: if the first one fails to load the next is tried.
@@ -362,7 +362,7 @@ export const manpower = [
 ];
 
 export const team = [
-  { name: "Madhav Singh", role: "Proprietor & Project Head", exp: "20+ yrs experience", photo: WORK.owner },
+  { name: "Madhav Singh", role: "Proprietor & Project Head", exp: "20+ yrs experience", photo: WORK.ownerCard },
   { name: "Dinesh", role: "Manpower & Site Coordination", exp: "12+ yrs experience" },
   { name: "Ramesh Yadav", role: "Senior Site Supervisor", exp: "15+ yrs experience" },
   { name: "Suresh Kumar", role: "Plumbing Head", exp: "10+ yrs experience" },
